@@ -1,5 +1,6 @@
 package bd.spyfall.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,12 +33,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 val AppBrush = Brush.verticalGradient(listOf(InkSoft, Ink, InkDeep))
 
-enum class PillTone { Idle, Active, Done, Spy }
+enum class PillTone { Idle, Active, Done, Secret }
+
+/** Word text shrinks so long Bangla words stay on one line. */
+fun wordTextStyle(text: String): TextStyle {
+    val size = when {
+        text.length <= 7 -> 42.sp
+        text.length <= 11 -> 34.sp
+        text.length <= 16 -> 28.sp
+        text.length <= 22 -> 24.sp
+        else -> 21.sp
+    }
+    return TextStyle(fontSize = size, lineHeight = size * 1.2f, fontWeight = FontWeight.Bold)
+}
 
 @Composable
 fun Screen(
@@ -50,62 +66,68 @@ fun Screen(
     footer: @Composable ColumnScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(AppBrush),
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
+        Box(
             Modifier
                 .fillMaxSize()
-                .systemBarsPadding()
-                .padding(horizontal = 22.dp),
+                .background(AppBrush),
         ) {
-            Spacer(Modifier.height(22.dp))
-            if (kicker != null) {
-                Text(
-                    kicker.uppercase(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            Text(title, style = MaterialTheme.typography.headlineMedium)
-            if (subtitle != null) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (stage != null) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .systemBarsPadding()
+                    .padding(horizontal = 22.dp),
+            ) {
+                Spacer(Modifier.height(22.dp))
+                if (kicker != null) {
+                    Text(
+                        kicker.uppercase(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                Text(title, style = MaterialTheme.typography.headlineMedium)
+                if (subtitle != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (stage != null) {
+                    Spacer(Modifier.height(18.dp))
+                    StageBar(stage)
+                }
                 Spacer(Modifier.height(18.dp))
-                StageBar(stage)
+                val body = if (scroll) {
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                } else {
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                }
+                Column(
+                    modifier = body,
+                    verticalArrangement = if (centered) Arrangement.Center else Arrangement.Top,
+                    content = content,
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 14.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    content = footer,
+                )
             }
-            Spacer(Modifier.height(18.dp))
-            val body = if (scroll) {
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-            } else {
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-            }
-            Column(
-                modifier = body,
-                verticalArrangement = if (centered) Arrangement.Center else Arrangement.Top,
-                content = content,
-            )
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 14.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                content = footer,
-            )
         }
     }
 }
@@ -191,11 +213,13 @@ fun GhostButton(
 fun Panel(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.surface,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
     contentPadding: Int = 20,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
         color = color,
+        contentColor = contentColor,
         shape = RoundedCornerShape(24.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -220,13 +244,13 @@ fun Pill(
 ) {
     val bg = when (tone) {
         PillTone.Active -> MaterialTheme.colorScheme.primary
-        PillTone.Spy -> SpyRed
+        PillTone.Secret -> PanelHigh
         PillTone.Done -> PanelHigh
-        PillTone.Idle -> PanelHigh.copy(alpha = 0.5f)
+        PillTone.Idle -> PanelHigh.copy(alpha = 0.45f)
     }
     val fg = when (tone) {
         PillTone.Active -> MaterialTheme.colorScheme.onPrimary
-        PillTone.Spy -> Color.White
+        PillTone.Secret -> Lavender
         PillTone.Done -> Paper
         PillTone.Idle -> Muted
     }
@@ -251,6 +275,7 @@ fun Roster(
     FlowRow(
         modifier = modifiers.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         names.forEachIndexed { index, name ->
             val tone = when {
@@ -258,7 +283,7 @@ fun Roster(
                 doneBefore >= 0 && index < doneBefore -> PillTone.Done
                 else -> PillTone.Idle
             }
-            Pill(name, tone, modifier = Modifier.padding(bottom = 8.dp))
+            Pill(name, tone)
         }
     }
 }
@@ -286,19 +311,41 @@ fun Divider() {
         Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(Outline.copy(alpha = 0.6f)),
+            .background(Outline.copy(alpha = 0.7f)),
     )
 }
 
 @Composable
-fun SettingTitle(title: String, helper: String? = null) {
-    Text(title, style = MaterialTheme.typography.titleMedium)
-    if (helper != null) {
-        Spacer(Modifier.height(2.dp))
+fun SettingTitle(title: String, helper: String? = null, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        if (helper != null) {
+            Spacer(Modifier.height(2.dp))
+            Text(
+                helper,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Small outlined control that clearly looks tappable. */
+@Composable
+fun SmallButton(text: String, selected: Boolean = false, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else Outline),
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable { onClick() },
+    ) {
         Text(
-            helper,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
         )
     }
 }
@@ -358,8 +405,7 @@ fun Stepper(
         Text(
             value,
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier
-                .width(56.dp),
+            modifier = Modifier.width(56.dp),
             textAlign = TextAlign.Center,
         )
         StepperButton("+", canIncrease, onIncrease)
@@ -380,7 +426,7 @@ private fun StepperButton(symbol: String, enabled: Boolean, onClick: () -> Unit)
         Text(
             symbol,
             style = MaterialTheme.typography.titleLarge,
-            color = if (enabled) Paper else Muted.copy(alpha = 0.5f),
+            color = if (enabled) Paper else Muted.copy(alpha = 0.4f),
         )
     }
 }

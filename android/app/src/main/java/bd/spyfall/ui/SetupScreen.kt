@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -87,15 +86,15 @@ fun SetupScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text("Players", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    if (names.size < 20) "+ Add" else "20 max",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable(enabled = names.size < 20) { onAddPlayer() }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                )
+                if (names.size < 20) {
+                    SmallButton("+ Add player", onClick = onAddPlayer)
+                } else {
+                    Text(
+                        "20 max",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
 
             names.forEachIndexed { index, name ->
@@ -137,7 +136,7 @@ fun SetupScreen(
                             onValueChange = { onNameChange(index, it.take(18)) },
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyLarge.copy(color = Paper),
-                            cursorBrush = SolidColor(Gold),
+                            cursorBrush = SolidColor(Mint),
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -178,11 +177,11 @@ fun SetupScreen(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 SettingTitle(
                     "Spies",
                     if (settings.spyCount > 1) "Spies know each other" else "One spy, classic game",
+                    modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(12.dp))
                 Stepper(
@@ -208,66 +207,52 @@ fun SetupScreen(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 SettingTitle(
                     "Words",
                     "${settings.categoryIds.size} of ${categories.size} categories · " +
                         if (settings.language == Language.EN) "English" else "বাংলা",
+                    modifier = Modifier.weight(1f),
                 )
-                Text(
+                Spacer(Modifier.width(12.dp))
+                SmallButton(
                     if (showCategories) "Done" else "Change",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { showCategories = !showCategories }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    onClick = { showCategories = !showCategories },
                 )
             }
 
             if (showCategories) {
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(
+                    SmallButton(
                         "All categories",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { onSettings(settings.copy(categoryIds = categories.map { it.id }.toSet())) }
-                            .padding(vertical = 6.dp),
+                        onClick = { onSettings(settings.copy(categoryIds = categories.map { it.id }.toSet())) },
                     )
-                    Text(
+                    SmallButton(
                         "Clear",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { onSettings(settings.copy(categoryIds = emptySet())) }
-                            .padding(vertical = 6.dp),
+                        onClick = { onSettings(settings.copy(categoryIds = emptySet())) },
                     )
-                    Text(
+                    SmallButton(
                         if (settings.language == Language.EN) "বাংলা words" else "English words",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable {
-                                onSettings(
-                                    settings.copy(
-                                        language = if (settings.language == Language.EN) Language.BN else Language.EN,
-                                    ),
-                                )
-                            }
-                            .padding(vertical = 6.dp),
+                        onClick = {
+                            onSettings(
+                                settings.copy(
+                                    language = if (settings.language == Language.EN) Language.BN else Language.EN,
+                                ),
+                            )
+                        },
                     )
                 }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     categories.forEach { category ->
-                        SelectChip(
+                        SmallButton(
                             text = category.label(settings.language),
                             selected = category.id in settings.categoryIds,
                             onClick = {
@@ -294,25 +279,8 @@ fun SetupScreen(
     }
 }
 
-@Composable
-private fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(if (selected) MaterialTheme.colorScheme.primary else PanelHigh.copy(alpha = 0.5f))
-            .clickable { onClick() }
-            .padding(horizontal = 14.dp, vertical = 9.dp),
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.labelMedium,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary else Muted,
-        )
-    }
-}
-
 private fun spyHelpText(mode: SpyInfo): String = when (mode) {
-    SpyInfo.CLASSIC -> "The spy sees nothing. Hardest."
-    SpyInfo.CATEGORY_HINT -> "The spy sees the category."
-    SpyInfo.DECOY -> "The spy sees a similar word."
+    SpyInfo.CLASSIC -> "The spy knows, and sees nothing else."
+    SpyInfo.CATEGORY_HINT -> "The spy knows, and sees the category."
+    SpyInfo.DECOY -> "The spy gets a fake word and never learns the truth."
 }

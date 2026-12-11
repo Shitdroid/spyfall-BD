@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +53,9 @@ fun RevealScreen(
     onHideAndPass: () -> Unit,
     onAbort: () -> Unit,
 ) {
+    // In decoy mode the spy gets a normal looking card and never learns the role.
+    val knowsRole = isSpy && spyInfo != SpyInfo.DECOY
+
     Screen(
         kicker = "Pass the phone",
         title = if (revealed) playerName else "Over to $playerName",
@@ -82,41 +84,28 @@ fun RevealScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        } else if (isSpy) {
-            Panel(color = SpyRedDeep) {
-                Label("Spy card", color = Color(0xFFFFD9D5))
-                Text("You are the spy", style = MaterialTheme.typography.headlineLarge, color = Color.White)
+        } else if (knowsRole) {
+            Panel(color = RoseDeep, contentColor = Color(0xFFFFE9E7)) {
+                Label("Spy card", color = Color(0xFFF3C9CD))
+                Text("You are the spy", style = MaterialTheme.typography.headlineLarge, color = Color(0xFFFFF1F0))
                 Text(
                     "You do not know the word. Listen, blend in, do not get caught.",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color(0xFFFFE6E3),
+                    color = Color(0xFFF7DADC),
                 )
             }
             Spacer(Modifier.height(12.dp))
             Panel {
                 when (spyInfo) {
-                    SpyInfo.CLASSIC -> Text(
-                        "No hints for you. Work it out from the clues.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                     SpyInfo.CATEGORY_HINT -> {
                         Label("Category")
                         Text(categoryText, style = MaterialTheme.typography.headlineSmall)
                     }
-                    SpyInfo.DECOY -> {
-                        Label("Your decoy word")
-                        Text(
-                            wordText ?: "—",
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            "Not the real word. Use it to sound sure.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    else -> Text(
+                        "No hints. Work it out from the other clues.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 if (otherSpies.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
@@ -129,8 +118,9 @@ fun RevealScreen(
                 Label("Your word")
                 Text(
                     wordText ?: "—",
-                    style = MaterialTheme.typography.displaySmall,
+                    style = wordTextStyle(wordText ?: ""),
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -445,17 +435,19 @@ fun ResultScreen(
             GhostButton("New setup", onClick = onNewSetup)
         },
     ) {
-        Panel(color = if (spiesWin) SpyRedDeep else MaterialTheme.colorScheme.surface) {
-            Label("The word", color = if (spiesWin) Color(0xFFFFD9D5) else MaterialTheme.colorScheme.onSurfaceVariant)
+        val word = round.word.label(language)
+        Panel(color = if (spiesWin) RoseDeep else MaterialTheme.colorScheme.surface) {
+            Label("The word", color = if (spiesWin) Color(0xFFF3C9CD) else MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                round.word.label(language),
-                style = MaterialTheme.typography.displaySmall,
-                color = if (spiesWin) Color.White else MaterialTheme.colorScheme.primary,
+                word,
+                style = wordTextStyle(word),
+                color = if (spiesWin) Color(0xFFFFF1F0) else MaterialTheme.colorScheme.primary,
+                modifier = Modifier.fillMaxWidth(),
             )
             Text(
                 round.category.label(language) + " · " + round.word.difficulty.label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (spiesWin) Color(0xFFFFE6E3) else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (spiesWin) Color(0xFFF7DADC) else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.height(12.dp))

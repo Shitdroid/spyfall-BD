@@ -31,9 +31,9 @@ enum class SpyInfo {
 
     val blurb: String
         get() = when (this) {
-            CLASSIC -> "The spy sees only the spy card."
-            CATEGORY_HINT -> "The spy also sees the category."
-            DECOY -> "The spy sees another word from the same category."
+            CLASSIC -> "The spy knows the role."
+            CATEGORY_HINT -> "The spy knows the role and the category."
+            DECOY -> "The spy gets a fake word and never knows the role."
         }
 }
 

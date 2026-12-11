@@ -137,23 +137,29 @@ private fun Game(bank: WordBank) {
             val playerIndex = revealIndex.coerceIn(0, names.lastIndex)
             val isSpy = playerIndex in current.spyIndices
             val language = settings.language
+            val decoyMode = settings.spyInfo == SpyInfo.DECOY
+            // In decoy mode the spy sees a normal card with a fake word, so the role stays hidden.
             val wordText = when {
                 !isSpy -> current.word.label(language)
-                settings.spyInfo == SpyInfo.DECOY -> current.decoys[playerIndex]?.label(language)
+                decoyMode -> current.decoys[playerIndex]?.label(language)
                 else -> null
             }
             RevealScreen(
                 playerName = Engine.playerLabel(names, playerIndex),
                 playerIndex = playerIndex,
                 totalPlayers = names.size,
-                isSpy = isSpy,
+                isSpy = isSpy && !decoyMode,
                 wordText = wordText,
                 categoryText = current.category.label(language),
                 difficultyText = current.word.difficulty.label,
                 spyInfo = settings.spyInfo,
-                otherSpies = current.spyIndices
-                    .filter { it != playerIndex }
-                    .map { Engine.playerLabel(names, it) },
+                otherSpies = if (decoyMode) {
+                    emptyList()
+                } else {
+                    current.spyIndices
+                        .filter { it != playerIndex }
+                        .map { Engine.playerLabel(names, it) }
+                },
                 revealed = revealed,
                 isLastPlayer = playerIndex == names.lastIndex,
                 onReveal = { revealed = true },

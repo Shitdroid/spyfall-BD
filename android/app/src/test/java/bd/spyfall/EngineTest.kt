@@ -5,6 +5,7 @@ import bd.spyfall.game.Difficulty
 import bd.spyfall.game.Engine
 import bd.spyfall.game.Round
 import bd.spyfall.game.Settings
+import bd.spyfall.game.SpyInfo
 import bd.spyfall.game.Winner
 import bd.spyfall.game.Word
 import bd.spyfall.game.WordBank
@@ -102,6 +103,26 @@ class EngineTest {
             if (previous != null) assertFalse(round.word.id == previous)
             previous = round.word.id
         }
+    }
+
+    @Test
+    fun decoyModeGivesEverySpyAFakeWord() {
+        val round = Engine.buildRound(
+            bank(),
+            6,
+            settings.copy(spyInfo = SpyInfo.DECOY, spyCount = 2),
+            null,
+            Random(9),
+        )!!
+        assertEquals(round.spyIndices.toSet(), round.decoys.keys.toSet())
+        assertTrue(round.decoys.values.all { it.id != round.word.id })
+        assertTrue(round.decoys.values.all { it.categories == round.word.categories })
+    }
+
+    @Test
+    fun classicModeHasNoDecoyWords() {
+        val round = Engine.buildRound(bank(), 6, settings.copy(spyInfo = SpyInfo.CLASSIC), null, Random(4))!!
+        assertTrue(round.decoys.isEmpty())
     }
 
     @Test

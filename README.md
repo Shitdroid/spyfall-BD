@@ -28,11 +28,12 @@ A higher setting never removes an easier word.
 Set spies to 2 or 3 at setup (max is players ÷ 3). Spies see each other's names on their private card.
 The group must name every spy in the accusation. One wrong name and the spies win.
 
-### Spy hint modes
+### Spy help modes
 
-- **Classic**: the spy sees only the spy card.
-- **Category hint**: the spy also sees the category.
-- **Decoy word**: the spy sees a different word from the same category.
+- **None (classic)**: the spy sees a spy card and nothing else.
+- **Category**: the spy sees the category too.
+- **Decoy (hardest)**: the spy gets a fake word from the same category and a normal looking card,
+  so the spy never learns the role. In this mode spies do not see each other either.
 
 ## Word database
 

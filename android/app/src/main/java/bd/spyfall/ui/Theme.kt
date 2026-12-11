@@ -9,23 +9,24 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val Ink = Color(0xFF0D1120)
-val InkDeep = Color(0xFF090C16)
-val InkSoft = Color(0xFF141A2C)
-val Panel = Color(0xFF161C2E)
-val PanelHigh = Color(0xFF212942)
-val Gold = Color(0xFFF5B841)
-val Paper = Color(0xFFE9EEF9)
-val Muted = Color(0xFF94A0BC)
-val SpyRed = Color(0xFFE0574C)
-val SpyRedDeep = Color(0xFF9E2F27)
-val GroupBlue = Color(0xFF7C9CFF)
-val Outline = Color(0xFF2E3854)
+// Soothing slate and mint palette. No yellow, no loud reds.
+val Ink = Color(0xFF0E151C)
+val InkDeep = Color(0xFF090E13)
+val InkSoft = Color(0xFF131E27)
+val Panel = Color(0xFF17222C)
+val PanelHigh = Color(0xFF20303C)
+val Mint = Color(0xFF8FD3C7)
+val Paper = Color(0xFFE6EDF3)
+val Muted = Color(0xFF8C9AA8)
+val Rose = Color(0xFFC27C86)
+val RoseDeep = Color(0xFF4A2A31)
+val Lavender = Color(0xFFAAB6E4)
+val Outline = Color(0xFF2A3A48)
 
 private val DarkColors = darkColorScheme(
-    primary = Gold,
-    onPrimary = Color(0xFF191307),
-    secondary = GroupBlue,
+    primary = Mint,
+    onPrimary = Color(0xFF06211C),
+    secondary = Lavender,
     onSecondary = Color(0xFF0A1030),
     background = Ink,
     onBackground = Paper,
@@ -34,13 +35,13 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = PanelHigh,
     onSurfaceVariant = Muted,
     outline = Outline,
-    error = SpyRed,
-    onError = Color.White,
+    error = Rose,
+    onError = Color(0xFF1A0B0D),
 )
 
 private val AppTypography = Typography(
-    headlineLarge = TextStyle(fontSize = 34.sp, lineHeight = 39.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineMedium = TextStyle(fontSize = 27.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.3).sp),
+    headlineLarge = TextStyle(fontSize = 33.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineMedium = TextStyle(fontSize = 26.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.3).sp),
     headlineSmall = TextStyle(fontSize = 21.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold),
     titleLarge = TextStyle(fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
     titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
