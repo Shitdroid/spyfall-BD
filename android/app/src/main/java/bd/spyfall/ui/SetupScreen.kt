@@ -1,6 +1,9 @@
 package bd.spyfall.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -9,17 +12,21 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bd.spyfall.game.Category
@@ -43,9 +50,12 @@ fun SetupScreen(
     onSettings: (Settings) -> Unit,
     onStart: () -> Unit,
 ) {
+    var showCategories by remember { mutableStateOf(false) }
+
     Screen(
-        title = "Spyfall",
-        subtitle = "One phone. Everyone talks. Find the spy.",
+        kicker = "Offline party game",
+        title = "Spyfall BD",
+        subtitle = "One spy. One word. Ask better questions.",
         footer = {
             if (error != null) {
                 Text(
@@ -56,184 +66,253 @@ fun SetupScreen(
                     textAlign = TextAlign.Center,
                 )
             }
-            PrimaryButton("Start round", enabled = names.size >= 3 && poolSize >= 7, onClick = onStart)
+            Text(
+                "${names.size} players · $poolSize words in play",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+            PrimaryButton(
+                "Start game",
+                enabled = names.size >= 3 && poolSize >= 7,
+                onClick = onStart,
+            )
         },
     ) {
-        Spacer(Modifier.height(20.dp))
-        Label("Players (${names.size})")
-        Spacer(Modifier.height(8.dp))
-
-        names.forEachIndexed { index, name ->
+        Panel(contentPadding = 16) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 6.dp),
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
+                Text("Players", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${index + 1}",
+                    if (names.size < 20) "+ Add" else "20 max",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(enabled = names.size < 20) { onAddPlayer() }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+
+            names.forEachIndexed { index, name ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(28.dp)
+                            .height(28.dp)
+                            .clip(CircleShape)
+                            .background(PanelHigh),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            "${index + 1}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Muted,
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(InkDeep)
+                            .padding(horizontal = 14.dp, vertical = 13.dp),
+                    ) {
+                        if (name.isEmpty()) {
+                            Text(
+                                "Player ${index + 1}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = Muted.copy(alpha = 0.7f),
+                            )
+                        }
+                        BasicTextField(
+                            value = name,
+                            onValueChange = { onNameChange(index, it.take(18)) },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Paper),
+                            cursorBrush = SolidColor(Gold),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    val canRemove = names.size > 3
+                    Text(
+                        "✕",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (canRemove) Muted else Muted.copy(alpha = 0.25f),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = canRemove) { onRemovePlayer(index) }
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                    )
+                }
+            }
+
+            if (names.size < 4) {
+                Text(
+                    "3 players is the minimum. 4 to 8 is best.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(24.dp),
                 )
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { onNameChange(index, it.take(18)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                    placeholder = { Text("Player name") },
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        Panel {
+            SettingTitle("Difficulty", settings.difficulty.summary())
+            Segmented(
+                options = Difficulty.entries.map { it.label },
+                selectedIndex = settings.difficulty.ordinal,
+                onSelect = { onSettings(settings.copy(difficulty = Difficulty.entries[it])) },
+            )
+
+            Divider()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                SettingTitle(
+                    "Spies",
+                    if (settings.spyCount > 1) "Spies know each other" else "One spy, classic game",
                 )
-                TextButton(
-                    onClick = { onRemovePlayer(index) },
-                    enabled = names.size > 3,
+                Spacer(Modifier.width(12.dp))
+                Stepper(
+                    value = "${settings.spyCount}",
+                    canDecrease = settings.spyCount > 1,
+                    canIncrease = settings.spyCount < Engine.maxSpies(names.size),
+                    onDecrease = { onSettings(settings.copy(spyCount = settings.spyCount - 1)) },
+                    onIncrease = { onSettings(settings.copy(spyCount = settings.spyCount + 1)) },
+                )
+            }
+
+            Divider()
+
+            SettingTitle("Spy help", spyHelpText(settings.spyInfo))
+            Segmented(
+                options = listOf("None", "Category", "Decoy"),
+                selectedIndex = settings.spyInfo.ordinal,
+                onSelect = { onSettings(settings.copy(spyInfo = SpyInfo.entries[it])) },
+            )
+
+            Divider()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                SettingTitle(
+                    "Words",
+                    "${settings.categoryIds.size} of ${categories.size} categories · " +
+                        if (settings.language == Language.EN) "English" else "বাংলা",
+                )
+                Text(
+                    if (showCategories) "Done" else "Change",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { showCategories = !showCategories }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+
+            if (showCategories) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("✕")
+                    Text(
+                        "All categories",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onSettings(settings.copy(categoryIds = categories.map { it.id }.toSet())) }
+                            .padding(vertical = 6.dp),
+                    )
+                    Text(
+                        "Clear",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onSettings(settings.copy(categoryIds = emptySet())) }
+                            .padding(vertical = 6.dp),
+                    )
+                    Text(
+                        if (settings.language == Language.EN) "বাংলা words" else "English words",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable {
+                                onSettings(
+                                    settings.copy(
+                                        language = if (settings.language == Language.EN) Language.BN else Language.EN,
+                                    ),
+                                )
+                            }
+                            .padding(vertical = 6.dp),
+                    )
                 }
-            }
-        }
-
-        if (names.size < 20) {
-            GhostButton("Add player", onClick = onAddPlayer)
-        }
-        if (names.size < 4) {
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "Add at least 3 players. 4 to 8 is best.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        Spacer(Modifier.height(26.dp))
-        Label("Difficulty")
-        Spacer(Modifier.height(8.dp))
-        ChipRow(
-            options = Difficulty.entries.map { it.label },
-            selected = settings.difficulty.ordinal,
-            onSelect = { onSettings(settings.copy(difficulty = Difficulty.entries[it])) },
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            "${settings.difficulty.summary()} · $poolSize words in play",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(Modifier.height(26.dp))
-        Label("Spies")
-        Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(
-                onClick = { onSettings(settings.copy(spyCount = (settings.spyCount - 1).coerceAtLeast(1))) },
-                enabled = settings.spyCount > 1,
-            ) { Text("−", style = MaterialTheme.typography.headlineSmall) }
-            Text(
-                "${settings.spyCount}",
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 14.dp),
-            )
-            TextButton(
-                onClick = {
-                    onSettings(settings.copy(spyCount = (settings.spyCount + 1).coerceAtMost(Engine.maxSpies(names.size))))
-                },
-                enabled = settings.spyCount < Engine.maxSpies(names.size),
-            ) { Text("+", style = MaterialTheme.typography.headlineSmall) }
-            Spacer(Modifier.width(10.dp))
-            Text(
-                if (settings.spyCount > 1) "Spies know each other. Name all of them." else "Classic one spy.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        Spacer(Modifier.height(22.dp))
-        Label("What the spy sees")
-        Spacer(Modifier.height(8.dp))
-        ChipRow(
-            options = SpyInfo.entries.map { it.title },
-            selected = settings.spyInfo.ordinal,
-            onSelect = { onSettings(settings.copy(spyInfo = SpyInfo.entries[it])) },
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            settings.spyInfo.blurb,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(Modifier.height(26.dp))
-        Label("Word language")
-        Spacer(Modifier.height(8.dp))
-        ChipRow(
-            options = listOf("English", "বাংলা"),
-            selected = if (settings.language == Language.EN) 0 else 1,
-            onSelect = { onSettings(settings.copy(language = if (it == 0) Language.EN else Language.BN)) },
-        )
-
-        Spacer(Modifier.height(26.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Label("Categories (${settings.categoryIds.size}/${categories.size})")
-            Row {
-                TextButton(onClick = { onSettings(settings.copy(categoryIds = categories.map { it.id }.toSet())) }) {
-                    Text("All")
-                }
-                TextButton(onClick = { onSettings(settings.copy(categoryIds = emptySet())) }) {
-                    Text("None")
-                }
-            }
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            categories.forEach { category ->
-                val selected = category.id in settings.categoryIds
-                FilterChip(
-                    selected = selected,
-                    onClick = {
-                        val next = if (selected) settings.categoryIds - category.id else settings.categoryIds + category.id
-                        onSettings(settings.copy(categoryIds = next))
-                    },
-                    label = {
-                        Text(
-                            category.label(settings.language),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(vertical = 6.dp),
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    categories.forEach { category ->
+                        SelectChip(
+                            text = category.label(settings.language),
+                            selected = category.id in settings.categoryIds,
+                            onClick = {
+                                val next = if (category.id in settings.categoryIds) {
+                                    settings.categoryIds - category.id
+                                } else {
+                                    settings.categoryIds + category.id
+                                }
+                                onSettings(settings.copy(categoryIds = next))
+                            },
                         )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                    ),
-                )
+                    }
+                }
             }
         }
-        Spacer(Modifier.height(24.dp))
+
+        Spacer(Modifier.height(18.dp))
         Text(
-            "How to play: pass the phone. Each player looks at their card only. " +
-                "Then everyone gives one clue, in the shown order. Discuss, then accuse. " +
-                "If the group is undecided, start a hint round.",
+            "Pass the phone. One clue each, in order. Then talk and accuse.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(Modifier.height(10.dp))
     }
 }
 
 @Composable
-private fun ChipRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEachIndexed { index, option ->
-            FilterChip(
-                selected = index == selected,
-                onClick = { onSelect(index) },
-                label = { Text(option, modifier = Modifier.padding(vertical = 6.dp)) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            )
-        }
+private fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(if (selected) MaterialTheme.colorScheme.primary else PanelHigh.copy(alpha = 0.5f))
+            .clickable { onClick() }
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) MaterialTheme.colorScheme.onPrimary else Muted,
+        )
     }
-    Spacer(Modifier.size(0.dp))
+}
+
+private fun spyHelpText(mode: SpyInfo): String = when (mode) {
+    SpyInfo.CLASSIC -> "The spy sees nothing. Hardest."
+    SpyInfo.CATEGORY_HINT -> "The spy sees the category."
+    SpyInfo.DECOY -> "The spy sees a similar word."
 }

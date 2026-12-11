@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -26,15 +29,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import bd.spyfall.game.Language
 import bd.spyfall.game.Round
 import bd.spyfall.game.SpyInfo
-import bd.spyfall.game.Word
 import bd.spyfall.game.Winner
+import bd.spyfall.game.Word
 
 @Composable
 fun RevealScreen(
@@ -54,57 +55,53 @@ fun RevealScreen(
     onAbort: () -> Unit,
 ) {
     Screen(
-        title = if (revealed) "Your card" else "Pass the phone",
-        subtitle = if (revealed) null else "Give it to $playerName. Nobody else should look.",
+        kicker = "Pass the phone",
+        title = if (revealed) playerName else "Over to $playerName",
+        subtitle = if (revealed) "Only $playerName should see this." else "Card ${playerIndex + 1} of $totalPlayers",
+        stage = 0,
+        scroll = false,
+        centered = true,
         footer = {
             if (revealed) {
-                PrimaryButton(if (isLastPlayer) "Hide and start clues" else "Hide and pass phone", onClick = onHideAndPass)
+                PrimaryButton(
+                    if (isLastPlayer) "Hide and start clues" else "Hide and pass",
+                    onClick = onHideAndPass,
+                )
             } else {
-                PrimaryButton("Reveal my card", onClick = onReveal)
+                PrimaryButton("Show my card", onClick = onReveal)
             }
-            GhostButton("Cancel round", onClick = onAbort)
+            GhostButton("Quit round", onClick = onAbort)
         },
     ) {
-        Spacer(Modifier.height(26.dp))
-        Text(
-            "$playerName · card ${playerIndex + 1} of $totalPlayers",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(18.dp))
-
         if (!revealed) {
             Panel {
-                Text("Keep the screen to yourself.", style = MaterialTheme.typography.titleLarge)
+                Text("Hold the phone so others cannot see.", style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    "Tap reveal only when the phone is in your hand and others cannot see it.",
+                    "Tap when it is in your hand.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         } else if (isSpy) {
-            Panel(color = SpyRed) {
+            Panel(color = SpyRedDeep) {
+                Label("Spy card", color = Color(0xFFFFD9D5))
+                Text("You are the spy", style = MaterialTheme.typography.headlineLarge, color = Color.White)
                 Text(
-                    "YOU ARE THE SPY",
-                    style = MaterialTheme.typography.displaySmall,
-                    color = Color.White,
-                )
-                Text(
-                    "Do not let them see. Blend in, listen, and work out the word.",
+                    "You do not know the word. Listen, blend in, do not get caught.",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color(0xFFFFE9E6),
+                    color = Color(0xFFFFE6E3),
                 )
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(12.dp))
             Panel {
                 when (spyInfo) {
                     SpyInfo.CLASSIC -> Text(
-                        "No category, no word. That is the challenge.",
+                        "No hints for you. Work it out from the clues.",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     SpyInfo.CATEGORY_HINT -> {
-                        Label("Category hint")
+                        Label("Category")
                         Text(categoryText, style = MaterialTheme.typography.headlineSmall)
                     }
                     SpyInfo.DECOY -> {
@@ -115,39 +112,36 @@ fun RevealScreen(
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
-                            "This is not the real word. If you stay calm, others will follow you.",
+                            "Not the real word. Use it to sound sure.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
                 if (otherSpies.isNotEmpty()) {
-                    Spacer(Modifier.height(10.dp))
-                    Label("Other spies")
+                    Spacer(Modifier.height(6.dp))
+                    Label("Your team")
                     Text(otherSpies.joinToString(", "), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Only you and the other spies know these names.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         } else {
             Panel {
-                Label("The secret word")
+                Label("Your word")
                 Text(
                     wordText ?: "—",
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                Spacer(Modifier.height(8.dp))
-                RoundSummaryRow("Category", categoryText)
-                RoundSummaryRow("Difficulty", difficultyText)
+                Spacer(Modifier.height(4.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill(categoryText)
+                    Pill(difficultyText)
+                }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(12.dp))
             Panel {
                 Text(
-                    "Give a clue when your turn comes. Do not say the word. Do not make it too easy.",
+                    "Do not say the word. Give one clue when your turn comes.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -164,31 +158,41 @@ fun ClueOrderScreen(
     onAbort: () -> Unit,
 ) {
     Screen(
-        title = if (hintRound > 0) "Hint round order" else "Speaking order",
-        subtitle = "Every player gives one clue, in this order.",
+        kicker = if (hintRound > 0) "Hint round $hintRound" else "New round",
+        title = "Speaking order",
+        subtitle = "One clue each, in this order. Not the reveal order.",
+        stage = 1,
         footer = {
-            PrimaryButton("Start clues", onClick = onStart)
-            GhostButton("Cancel round", onClick = onAbort)
+            PrimaryButton("Give first clue", onClick = onStart)
+            GhostButton("Quit round", onClick = onAbort)
         },
     ) {
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(6.dp))
         order.forEachIndexed { index, name ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 5.dp),
+                    .padding(vertical = 4.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
                     modifier = Modifier
-                        .padding(end = 14.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .size(26.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text("${index + 1}", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "${index + 1}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                    )
                 }
-                Text(name, style = MaterialTheme.typography.headlineSmall)
+                Spacer(Modifier.width(14.dp))
+                Text(name, style = MaterialTheme.typography.titleLarge)
             }
         }
     }
@@ -196,51 +200,55 @@ fun ClueOrderScreen(
 
 @Composable
 fun CluesScreen(
-    currentName: String,
+    order: List<String>,
     turn: Int,
-    total: Int,
     hintRound: Int,
     onNext: () -> Unit,
     onAbort: () -> Unit,
 ) {
+    val total = order.size
+    val name = order.getOrElse(turn) { "" }
     Screen(
-        title = if (hintRound > 0) "Hint round $hintRound" else "Clue ${turn + 1} of $total",
-        subtitle = if (hintRound > 0) "One new clue each. Use it to clear a doubt." else null,
+        kicker = if (hintRound > 0) "Hint round $hintRound" else "Clue ${turn + 1} of $total",
+        title = "$name, your clue",
+        subtitle = if (hintRound > 0) "One new clue to settle the doubt." else "Say one clue. Do not say the word.",
+        stage = 1,
+        scroll = false,
+        centered = true,
         footer = {
-            PrimaryButton(if (turn + 1 >= total) "All clues given" else "Next player", onClick = onNext)
-            GhostButton("Cancel round", onClick = onAbort)
+            PrimaryButton(
+                if (turn + 1 >= total) "All clues in" else "Next player",
+                onClick = onNext,
+            )
+            GhostButton("Quit round", onClick = onAbort)
         },
     ) {
-        Spacer(Modifier.height(28.dp))
+        Roster(order, activeIndex = turn, doneBefore = turn)
+        Spacer(Modifier.height(16.dp))
         Panel(color = MaterialTheme.colorScheme.surfaceVariant) {
-            Label(if (hintRound > 0) "Hint clue" else "Clue")
-            Text(currentName, style = MaterialTheme.typography.displaySmall)
+            Label(if (hintRound > 0) "Extra clue" else "Your turn")
+            Text(name, style = MaterialTheme.typography.headlineLarge)
             Text(
-                "Say one short clue about the word. Do not say the word.",
+                if (hintRound > 0) "Add one detail. Do not repeat your first clue."
+                else "Short and clear. Too easy and the spy wins.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Spacer(Modifier.height(18.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            repeat(total) { step ->
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(
-                            if (step <= turn) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                )
-            }
-        }
+        Spacer(Modifier.height(16.dp))
+        Text(
+            "Keep it to one short sentence.",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
 @Composable
 fun DiscussionScreen(
+    names: List<String>,
     hintRound: Int,
     maxHintRounds: Int,
     onHintRound: () -> Unit,
@@ -249,34 +257,39 @@ fun DiscussionScreen(
 ) {
     val canHint = hintRound < maxHintRounds
     Screen(
-        title = "Discussion",
-        subtitle = "Talk. Challenge the clues. Agree on who is lying.",
+        kicker = "Discussion",
+        title = "Who is lying?",
+        subtitle = "Ask why. Watch who hesitates.",
+        stage = 2,
+        scroll = false,
+        centered = true,
         footer = {
-            PrimaryButton("Go to accusation", onClick = onAccuse)
+            PrimaryButton("Accuse someone", onClick = onAccuse)
             if (canHint) {
-                GhostButton(
-                    if (hintRound == 0) "Undecided? Start a hint round" else "Undecided? One more hint round",
-                    onClick = onHintRound,
-                )
-            } else {
-                Text(
-                    "No hint rounds left. Decide now.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                GhostButton("Start a hint round", onClick = onHintRound)
             }
-            GhostButton("Cancel round", onClick = onAbort)
+            GhostButton("Quit round", onClick = onAbort)
         },
     ) {
-        Spacer(Modifier.height(30.dp))
+        Roster(names)
+        Spacer(Modifier.height(16.dp))
         Panel {
-            Text("Hints used: $hintRound of $maxHintRounds", style = MaterialTheme.typography.titleMedium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Hint rounds", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "$hintRound of $maxHintRounds used",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Text(
-                "A hint round gives every player one more clue, in a new order. " +
-                    "Use it when the group is split and needs more to go on.",
-                style = MaterialTheme.typography.bodyLarge,
+                if (canHint) "Still split? A hint round gives everyone one more clue, in a new order."
+                else "No hint rounds left. Pick a name.",
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -294,32 +307,31 @@ fun AccusationScreen(
     var askConfirm by remember { mutableStateOf(false) }
 
     Screen(
-        title = "Accusation",
-        subtitle = if (spyCount == 1) "Choose one suspect." else "Choose $spyCount suspects.",
+        kicker = "Accusation",
+        title = if (spyCount == 1) "Who is the spy?" else "Who are the spies?",
+        subtitle = if (spyCount == 1) "Pick one name." else "Pick $spyCount names.",
+        stage = 3,
         footer = {
             PrimaryButton(
-                "The group accuses",
+                if (selected.size == spyCount) "Confirm accusation" else "Pick ${spyCount - selected.size} more",
                 enabled = selected.size == spyCount,
                 onClick = { askConfirm = true },
             )
-            GhostButton("Back to discussion", onClick = onAbort)
+            GhostButton("Back to talk", onClick = onAbort)
         },
     ) {
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(4.dp))
         names.forEachIndexed { index, name ->
             val isSelected = index in selected
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 5.dp)
+                    .padding(vertical = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        if (isSelected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surface,
-                    )
+                    .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
                     .border(
                         1.dp,
-                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                        if (isSelected) MaterialTheme.colorScheme.primary else Outline,
                         RoundedCornerShape(16.dp),
                     )
                     .clickable {
@@ -335,31 +347,46 @@ fun AccusationScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                 )
-                if (isSelected) {
-                    Text(
-                        "ACCUSED",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                    )
+                Box(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (isSelected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f)
+                            else MaterialTheme.colorScheme.surfaceVariant,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (isSelected) {
+                        Text(
+                            "✓",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                    }
                 }
             }
         }
     }
 
     if (askConfirm) {
-        val accusedNames = selected.map { names[it] }.joinToString(", ")
         AlertDialog(
             onDismissRequest = { askConfirm = false },
-            title = { Text("Confirm accusation") },
-            text = { Text("The group accuses $accusedNames. This cannot be changed.") },
+            title = { Text("Lock this in?") },
+            text = {
+                Text(
+                    names.filterIndexed { index, _ -> index in selected }.joinToString(", ") +
+                        if (spyCount == 1) " is your suspect." else " are your suspects.",
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
                     askConfirm = false
                     onConfirm(selected.toList())
-                }) { Text("Confirm") }
+                }) { Text("Lock it in") }
             },
             dismissButton = {
-                TextButton(onClick = { askConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = { askConfirm = false }) { Text("Not yet") }
             },
         )
     }
@@ -374,31 +401,24 @@ fun GuessScreen(
     onSkip: () -> Unit,
 ) {
     Screen(
-        title = "Final guess",
-        subtitle = "${spyNames.joinToString(", ")}: what is the secret word?",
+        kicker = "Final guess",
+        title = "What was the word?",
+        subtitle = "${spyNames.joinToString(", ")} get one try from this list.",
         footer = {
-            GhostButton("No idea, give up", onClick = onSkip)
+            GhostButton("Give up", onClick = onSkip)
         },
     ) {
-        Spacer(Modifier.height(20.dp))
-        Panel(color = SpyRed) {
-            Text(
-                "The group caught the spy. One chance to guess the word and win.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
-            )
-        }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(4.dp))
         options.forEach { option ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 5.dp)
+                    .padding(vertical = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
+                    .border(1.dp, Outline, RoundedCornerShape(16.dp))
                     .clickable { onGuess(option) }
-                    .padding(horizontal = 18.dp, vertical = 18.dp),
+                    .padding(horizontal = 18.dp, vertical = 17.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(option.label(language), style = MaterialTheme.typography.titleLarge)
@@ -417,58 +437,56 @@ fun ResultScreen(
 ) {
     val spiesWin = round.winner == Winner.SPIES
     Screen(
-        title = if (spiesWin) "Spies win" else "Group wins",
-        subtitle = if (spiesWin) "The spies did their job." else "The spy was caught and could not guess the word.",
+        kicker = "Round over",
+        title = if (spiesWin) "The spy got away" else "The group wins",
+        subtitle = if (spiesWin) "Spies took the round." else "Caught, and could not guess the word.",
         footer = {
             PrimaryButton("Play again", onClick = onReplay)
             GhostButton("New setup", onClick = onNewSetup)
         },
     ) {
-        Spacer(Modifier.height(20.dp))
-        Panel(color = if (spiesWin) SpyRed else MaterialTheme.colorScheme.surface) {
-            Label(
-                "The secret word",
-                color = if (spiesWin) Color(0xFFFFE9E6) else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Panel(color = if (spiesWin) SpyRedDeep else MaterialTheme.colorScheme.surface) {
+            Label("The word", color = if (spiesWin) Color(0xFFFFD9D5) else MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 round.word.label(language),
                 style = MaterialTheme.typography.displaySmall,
                 color = if (spiesWin) Color.White else MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
             )
             Text(
-                round.category.label(language) + " · " + round.word.difficulty.label.lowercase(),
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (spiesWin) Color(0xFFFFE9E6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                round.category.label(language) + " · " + round.word.difficulty.label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (spiesWin) Color(0xFFFFE6E3) else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Panel {
-            Label("Roles")
-            RoundSummaryRow("Spies", round.spyIndices.joinToString(", ") { names[it] })
-            RoundSummaryRow("Accused", round.accused.joinToString(", ") { names[it] }.ifEmpty { "No one" })
+            Label("Who was who")
+            SummaryRow("Spies", round.spyIndices.joinToString(", ") { names[it] })
+            SummaryRow("Accused", round.accused.joinToString(", ") { names[it] }.ifEmpty { "No one" })
             if (round.accusationCorrect) {
-                RoundSummaryRow("Spy guess", round.guess?.label(language) ?: "Declined")
+                SummaryRow("Spy guess", round.guess?.label(language) ?: "Gave up")
             }
-            RoundSummaryRow("Hint rounds", round.hintRound.toString())
+            SummaryRow("Hint rounds", round.hintRound.toString())
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Text(
-            if (spiesWin) "Next round: watch the players who gave safe, empty clues."
-            else "Next round: the spy should sound more certain, not less.",
+            if (spiesWin) "Tip: the spy gives safe clues. Push on those."
+            else "Tip: the spy sounds sure about the wrong thing.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
 fun LoadingScreen(message: String) {
-    Screen { 
-        Spacer(Modifier.height(80.dp))
-        Text("Spyfall", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(10.dp))
-        Text(message, style = MaterialTheme.typography.bodyLarge)
+    Screen(title = "Spyfall BD", subtitle = null, scroll = false, centered = true) {
+        Text(
+            message,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

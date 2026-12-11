@@ -185,9 +185,8 @@ private fun Game(bank: WordBank) {
         phase == Phase.CLUES -> {
             val turn = current.clueTurn.coerceIn(0, current.clueOrder.lastIndex)
             CluesScreen(
-                currentName = Engine.playerLabel(names, current.clueOrder[turn]),
+                order = current.clueOrder.map { Engine.playerLabel(names, it) },
                 turn = turn,
-                total = current.clueOrder.size,
                 hintRound = current.hintRound,
                 onNext = {
                     val next = turn + 1
@@ -206,6 +205,7 @@ private fun Game(bank: WordBank) {
         }
 
         phase == Phase.DISCUSSION -> DiscussionScreen(
+            names = names.mapIndexed { index, _ -> Engine.playerLabel(names, index) },
             hintRound = current.hintRound,
             maxHintRounds = settings.maxHintRounds,
             onHintRound = {
