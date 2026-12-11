@@ -55,7 +55,7 @@ class EngineTest {
 
     @Test
     fun nonSpiesShareOneWordAndSpiesKnowEachOther() {
-        val round = Engine.buildRound(bank(), 6, settings.copy(spyCount = 2), null, Random(7))!!
+        val round = Engine.buildRound(bank(), 6, settings.copy(spyCount = 2), emptySet(), Random(7))!!
         assertEquals(2, round.spyIndices.size)
         assertEquals(2, round.spyIndices.distinct().size)
         assertTrue(round.spyIndices.all { it in 0..5 })
@@ -64,7 +64,7 @@ class EngineTest {
 
     @Test
     fun accusationMustNameEverySpy() {
-        val round = Engine.buildRound(bank(), 6, settings.copy(spyCount = 2), null, Random(3))!!
+        val round = Engine.buildRound(bank(), 6, settings.copy(spyCount = 2), emptySet(), Random(3))!!
         val spies = round.spyIndices
 
         val oneSpy = Engine.resolveAccusation(round, listOf(spies.first()))
@@ -82,24 +82,24 @@ class EngineTest {
 
     @Test
     fun spyGuessDecidesTheWinner() {
-        val round = Engine.buildRound(bank(), 4, settings, null, Random(11))!!
+        val round = Engine.buildRound(bank(), 4, settings, emptySet(), Random(11))!!
         val accused = Engine.resolveAccusation(round, round.spyIndices)
         val options = Engine.guessOptions(bank(), accused, Random(5))
         assertNotNull(accused)
         assertEquals(6, options.size)
         assertTrue(options.any { it.id == round.word.id })
 
-        assertEquals(Winner.SPIES, Engine.resolveGuess(accused, round.word).winner)
+        assertEquals(Winner.SPIES, Engine.resolveGuess(accused, round.word.en, true).winner)
         val wrong = options.first { it.id != round.word.id }
-        assertEquals(Winner.GROUP, Engine.resolveGuess(accused, wrong).winner)
-        assertEquals(Winner.GROUP, Engine.resolveGuess(accused, null).winner)
+        assertEquals(Winner.GROUP, Engine.resolveGuess(accused, wrong.en, false).winner)
+        assertEquals(Winner.GROUP, Engine.resolveGuess(accused, null, false).winner)
     }
 
     @Test
     fun avoidsThePreviousWord() {
         var previous: String? = null
         repeat(30) {
-            val round: Round = Engine.buildRound(bank(), 4, settings, previous, Random(it))!!
+            val round: Round = Engine.buildRound(bank(), 4, settings, if (previous == null) emptySet() else setOf(previous), Random(it))!!
             if (previous != null) assertFalse(round.word.id == previous)
             previous = round.word.id
         }
@@ -111,7 +111,7 @@ class EngineTest {
             bank(),
             6,
             settings.copy(spyInfo = SpyInfo.DECOY, spyCount = 2),
-            null,
+            emptySet(),
             Random(9),
         )!!
         assertEquals(round.spyIndices.toSet(), round.decoys.keys.toSet())
@@ -121,7 +121,7 @@ class EngineTest {
 
     @Test
     fun classicModeHasNoDecoyWords() {
-        val round = Engine.buildRound(bank(), 6, settings.copy(spyInfo = SpyInfo.CLASSIC), null, Random(4))!!
+        val round = Engine.buildRound(bank(), 6, settings.copy(spyInfo = SpyInfo.CLASSIC), emptySet(), Random(4))!!
         assertTrue(round.decoys.isEmpty())
     }
 
@@ -136,7 +136,7 @@ class EngineTest {
 
     @Test
     fun tooFewPlayersOrWordsGivesNoRound() {
-        assertEquals(null, Engine.buildRound(bank(), 2, settings, null, Random(1)))
-        assertEquals(null, Engine.buildRound(bank(), 4, settings.copy(categoryIds = emptySet()), null, Random(1)))
+        assertEquals(null, Engine.buildRound(bank(), 2, settings, emptySet(), Random(1)))
+        assertEquals(null, Engine.buildRound(bank(), 4, settings.copy(categoryIds = emptySet()), emptySet(), Random(1)))
     }
 }

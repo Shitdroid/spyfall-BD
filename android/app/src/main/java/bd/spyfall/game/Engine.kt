@@ -11,18 +11,16 @@ object Engine {
         bank: WordBank,
         playerCount: Int,
         settings: Settings,
-        avoidWordId: String?,
+        avoidWordIds: Set<String>,
         random: Random,
     ): Round? {
         val pool = bank.pool(settings.difficulty, settings.categoryIds)
         if (pool.size < 7 || playerCount < 3) return null
 
-        val repeated = pool.size > 1 && avoidWordId != null
-        var word = pool[random.nextInt(pool.size)]
-        if (repeated && word.id == avoidWordId) {
-            val alternatives = pool.filter { it.id != avoidWordId }
-            word = alternatives[random.nextInt(alternatives.size)]
-        }
+        // House rule: avoid words already used this session; reset if the pool runs out.
+        val available = if (avoidWordIds.isEmpty()) pool else pool.filter { it.id !in avoidWordIds }
+        val candidates = if (available.isNotEmpty()) available else pool
+        val word = candidates[random.nextInt(candidates.size)]
         val category = bank.categoryById[word.categories.first()]
             ?: bank.categoryById.getValue(word.categories.first())
 
@@ -65,9 +63,9 @@ object Engine {
         return (picks + round.word).shuffled(random)
     }
 
-    fun resolveGuess(round: Round, guess: Word?): Round = round.copy(
-        guess = guess,
-        winner = if (guess != null && guess.id == round.word.id) Winner.SPIES else Winner.GROUP,
+    fun resolveGuess(round: Round, guessText: String?, correct: Boolean): Round = round.copy(
+        guess = guessText,
+        winner = if (correct) Winner.SPIES else Winner.GROUP,
     )
 
     fun playerLabel(names: List<String>, index: Int): String {

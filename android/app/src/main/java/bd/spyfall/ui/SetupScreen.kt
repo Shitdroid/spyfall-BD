@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -204,6 +205,30 @@ fun SetupScreen(
 
             Divider()
 
+            SettingTitle("House rules", "Optional twists for this group")
+            HouseRuleToggle(
+                "No spy guess",
+                "Caught spies lose at once; no final guess.",
+                settings.noSpyGuess,
+            ) { onSettings(settings.copy(noSpyGuess = it)) }
+            HouseRuleToggle(
+                "Lone wolves",
+                "Spies never see their teammates.",
+                settings.loneWolves,
+            ) { onSettings(settings.copy(loneWolves = it)) }
+            HouseRuleToggle(
+                "No word repeats",
+                "A word is not used again this session.",
+                settings.noRepeatWords,
+            ) { onSettings(settings.copy(noRepeatWords = it)) }
+            HouseRuleToggle(
+                "Unlimited hints",
+                "No cap on hint rounds.",
+                settings.unlimitedHints,
+            ) { onSettings(settings.copy(unlimitedHints = it)) }
+
+            Divider()
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -276,6 +301,36 @@ fun SetupScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(10.dp))
+    }
+}
+
+@Composable
+private fun HouseRuleToggle(
+    title: String,
+    blurb: String,
+    value: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                blurb,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        SmallButton(
+            if (value) "On" else "Off",
+            onClick = { onChange(!value) },
+        )
     }
 }
 

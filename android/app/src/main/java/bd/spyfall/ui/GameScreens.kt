@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -28,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bd.spyfall.game.Language
@@ -241,11 +243,12 @@ fun DiscussionScreen(
     names: List<String>,
     hintRound: Int,
     maxHintRounds: Int,
+    unlimitedHints: Boolean = false,
     onHintRound: () -> Unit,
     onAccuse: () -> Unit,
     onAbort: () -> Unit,
 ) {
-    val canHint = hintRound < maxHintRounds
+    val canHint = unlimitedHints || hintRound < maxHintRounds
     Screen(
         kicker = "Discussion",
         title = "Who is lying?",
@@ -271,7 +274,7 @@ fun DiscussionScreen(
             ) {
                 Text("Hint rounds", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "$hintRound of $maxHintRounds used",
+                    if (unlimitedHints) "$hintRound used · unlimited" else "$hintRound of $maxHintRounds used",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -385,36 +388,130 @@ fun AccusationScreen(
 @Composable
 fun GuessScreen(
     spyNames: List<String>,
-    options: List<Word>,
+    correctEn: String,
+    correctBn: String,
     language: Language,
-    onGuess: (Word) -> Unit,
+    onGuess: (String, Boolean) -> Unit,
     onSkip: () -> Unit,
 ) {
+    var text by remember { mutableStateOf("") }
+    var confirmTarget by remember { mutableStateOf<String?>(null) }
+    var pendingText by remember { mutableStateOf("") }
+
+    val targets = remember(correctEn, correctBn) { listOf(correctEn, correctBn) }
+
+    fun normalize(s: String): String =
+        s.trim().replace(Regex("\\s+"), " ").lowercase()
+
+    fun submit() {
+        val typed = text
+        val nTyped = normalize(typed)
+        if (nTyped.isEmpty()) return
+        val nTargets = targets.map { normalize(it) }
+        // Exact match in either language.
+        if (nTyped in nTargets) {
+            onGuess(typed.trim(), true)
+            return
+        }
+        // Fuzzy: find the closest target.
+        val distances = nTargets.map { levenshtein(nTyped, it) }
+        val minIndex = distances.indices.minByOrNull { distances[it] } ?: 0
+        val minDist = distances.getOrElse(minIndex) { Int.MAX_VALUE }
+        val targetLen = maxOf(nTyped.length, nTargets.getOrElse(minIndex) { "" }.length)
+        val allowed = if (targetLen <= 5) 1 else 2
+        if (minDist in 1..allowed) {
+            pendingText = typed.trim()
+            confirmTarget = targets[minIndex]
+        } else {
+            onGuess(typed.trim(), false)
+        }
+    }
+
     Screen(
         kicker = "Final guess",
         title = "What was the word?",
-        subtitle = "${spyNames.joinToString(", ")} get one try from this list.",
+        subtitle = "${spyNames.joinToString(", ")} type the word. One try.",
         footer = {
+            PrimaryButton(
+                "Submit guess",
+                enabled = text.trim().isNotEmpty(),
+                onClick = { submit() },
+            )
             GhostButton("Give up", onClick = onSkip)
         },
     ) {
         Spacer(Modifier.height(4.dp))
-        options.forEach { option ->
-            Row(
+        Panel {
+            Label("Your guess")
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, Outline, RoundedCornerShape(16.dp))
-                    .clickable { onGuess(option) }
-                    .padding(horizontal = 18.dp, vertical = 17.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(InkDeep)
+                    .padding(horizontal = 14.dp, vertical = 13.dp),
             ) {
-                Text(option.label(language), style = MaterialTheme.typography.titleLarge)
+                if (text.isEmpty()) {
+                    Text(
+                        if (language == Language.BN) "শব্দ লিখুন" else "Type the word",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Muted.copy(alpha = 0.7f),
+                    )
+                }
+                BasicTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Paper),
+                    cursorBrush = SolidColor(Mint),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                if (language == Language.BN) "বাংলা বা ইংরেজি যেকোনোটাতে লিখুন।"
+                else "English or Bangla, either is fine.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
+
+    if (confirmTarget != null) {
+        AlertDialog(
+            onDismissRequest = { confirmTarget = null },
+            title = { Text("Did you mean this?") },
+            text = { Text("\"$pendingText\" is close to \"$confirmTarget\". Count it as correct?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmTarget = null
+                    onGuess(pendingText, true)
+                }) { Text("Yes") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    confirmTarget = null
+                    onGuess(pendingText, false)
+                }) { Text("No") }
+            },
+        )
+    }
+}
+
+private fun levenshtein(a: String, b: String): Int {
+    if (a == b) return 0
+    if (a.isEmpty()) return b.length
+    if (b.isEmpty()) return a.length
+    val prev = IntArray(b.length + 1) { it }
+    val curr = IntArray(b.length + 1)
+    for (i in a.indices) {
+        curr[0] = i + 1
+        for (j in b.indices) {
+            val cost = if (a[i] == b[j]) 0 else 1
+            curr[j + 1] = minOf(prev[j + 1] + 1, curr[j] + 1, prev[j] + cost)
+        }
+        for (j in curr.indices) prev[j] = curr[j]
+    }
+    return prev[b.length]
 }
 
 @Composable
@@ -455,8 +552,8 @@ fun ResultScreen(
             Label("Who was who")
             SummaryRow("Spies", round.spyIndices.joinToString(", ") { names[it] })
             SummaryRow("Accused", round.accused.joinToString(", ") { names[it] }.ifEmpty { "No one" })
-            if (round.accusationCorrect) {
-                SummaryRow("Spy guess", round.guess?.label(language) ?: "Gave up")
+            if (round.guessOptions.isNotEmpty()) {
+                SummaryRow("Spy guess", round.guess ?: "Gave up")
             }
             SummaryRow("Hint rounds", round.hintRound.toString())
         }

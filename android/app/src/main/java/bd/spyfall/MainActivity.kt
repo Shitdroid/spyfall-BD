@@ -19,6 +19,7 @@ import bd.spyfall.game.Phase
 import bd.spyfall.game.Round
 import bd.spyfall.game.Settings
 import bd.spyfall.game.SpyInfo
+import bd.spyfall.game.Winner
 import bd.spyfall.game.WordBank
 import bd.spyfall.ui.AccusationScreen
 import bd.spyfall.ui.ClueOrderScreen
@@ -78,6 +79,7 @@ private fun Game(bank: WordBank) {
     var revealIndex by remember { mutableStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
     var lastWordId by remember { mutableStateOf<String?>(null) }
+    var usedWordIds by remember { mutableStateOf(setOf<String>()) }
     var error by remember { mutableStateOf<String?>(null) }
 
     val random: Random = remember { SecureRandom().asKotlinRandom() }
@@ -94,7 +96,8 @@ private fun Game(bank: WordBank) {
     }
 
     fun startRound() {
-        val built = Engine.buildRound(bank, names.size, settings, lastWordId, random)
+        val avoided = if (settings.noRepeatWords) usedWordIds else emptySet()
+        val built = Engine.buildRound(bank, names.size, settings, avoided, random)
         if (built == null) {
             error = "Not enough words for these settings. Enable more categories or a higher difficulty."
             return
@@ -102,6 +105,7 @@ private fun Game(bank: WordBank) {
         error = null
         round = built
         lastWordId = built.word.id
+        usedWordIds = usedWordIds + built.word.id
         revealIndex = 0
         revealed = false
         phase = Phase.REVEAL
@@ -153,7 +157,7 @@ private fun Game(bank: WordBank) {
                 categoryText = current.category.label(language),
                 difficultyText = current.word.difficulty.label,
                 spyInfo = settings.spyInfo,
-                otherSpies = if (decoyMode) {
+                otherSpies = if (decoyMode || settings.loneWolves) {
                     emptyList()
                 } else {
                     current.spyIndices
@@ -213,7 +217,8 @@ private fun Game(bank: WordBank) {
         phase == Phase.DISCUSSION -> DiscussionScreen(
             names = names.mapIndexed { index, _ -> Engine.playerLabel(names, index) },
             hintRound = current.hintRound,
-            maxHintRounds = settings.maxHintRounds,
+            maxHintRounds = if (settings.unlimitedHints) Int.MAX_VALUE else settings.maxHintRounds,
+            unlimitedHints = settings.unlimitedHints,
             onHintRound = {
                 round = current.copy(
                     hintRound = current.hintRound + 1,
@@ -234,7 +239,10 @@ private fun Game(bank: WordBank) {
             spyCount = current.spyIndices.size,
             onConfirm = { accused ->
                 val resolved = Engine.resolveAccusation(current, accused)
-                if (resolved.accusationCorrect) {
+                if (resolved.accusationCorrect && settings.noSpyGuess) {
+                    round = resolved.copy(winner = Winner.GROUP)
+                    phase = Phase.RESULT
+                } else if (resolved.accusationCorrect) {
                     round = resolved.copy(guessOptions = Engine.guessOptions(bank, resolved, random))
                     phase = Phase.SPY_GUESS
                 } else {
@@ -247,14 +255,15 @@ private fun Game(bank: WordBank) {
 
         phase == Phase.SPY_GUESS -> GuessScreen(
             spyNames = current.spyIndices.map { Engine.playerLabel(names, it) },
-            options = current.guessOptions,
+            correctEn = current.word.en,
+            correctBn = current.word.bn,
             language = settings.language,
-            onGuess = { guess ->
-                round = Engine.resolveGuess(current, guess)
+            onGuess = { text, correct ->
+                round = Engine.resolveGuess(current, text, correct)
                 phase = Phase.RESULT
             },
             onSkip = {
-                round = Engine.resolveGuess(current, null)
+                round = Engine.resolveGuess(current, null, false)
                 phase = Phase.RESULT
             },
         )
@@ -266,6 +275,7 @@ private fun Game(bank: WordBank) {
             onReplay = { startRound() },
             onNewSetup = {
                 round = null
+                usedWordIds = emptySet()
                 revealIndex = 0
                 revealed = false
                 phase = Phase.SETUP

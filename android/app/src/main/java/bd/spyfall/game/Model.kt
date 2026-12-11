@@ -62,6 +62,11 @@ data class Settings(
     val spyCount: Int = 1,
     val language: Language = Language.EN,
     val maxHintRounds: Int = 2,
+    // House rules (all default to standard Spyfall behaviour).
+    val noSpyGuess: Boolean = false,
+    val loneWolves: Boolean = false,
+    val noRepeatWords: Boolean = true,
+    val unlimitedHints: Boolean = false,
 ) {
     fun copyWithSpyCount(count: Int): Settings = copy(spyCount = count)
 }
@@ -82,7 +87,7 @@ data class Round(
     val accused: List<Int> = emptyList(),
     val accusationCorrect: Boolean = false,
     val guessOptions: List<Word> = emptyList(),
-    val guess: Word? = null,
+    val guess: String? = null,
     val winner: Winner? = null,
 ) {
     val isHint: Boolean get() = hintRound > 0
