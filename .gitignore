@@ -1,0 +1,15 @@
+node_modules
+dist
+*.local
+
+# Android
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+*.apk
+*.aab
+*.iml
+.idea/
+captures/

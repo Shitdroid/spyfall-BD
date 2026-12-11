@@ -1,0 +1,4830 @@
+{
+ "version": 1,
+ "sourceRows": 481,
+ "categories": [
+  {
+   "id": "bd_daily_life",
+   "en": "Everyday Bangladesh",
+   "bn": "বাংলাদেশের দৈনন্দিন জীবন",
+   "wordCount": 28
+  },
+  {
+   "id": "bd_food",
+   "en": "Bangladeshi Food",
+   "bn": "বাংলাদেশি খাবার",
+   "wordCount": 33
+  },
+  {
+   "id": "bd_places",
+   "en": "Places in Bangladesh",
+   "bn": "বাংলাদেশের জায়গা",
+   "wordCount": 28
+  },
+  {
+   "id": "bd_transport",
+   "en": "Transport in Bangladesh",
+   "bn": "বাংলাদেশের যানবাহন",
+   "wordCount": 28
+  },
+  {
+   "id": "bd_culture",
+   "en": "Culture & Festivals",
+   "bn": "সংস্কৃতি ও উৎসব",
+   "wordCount": 28
+  },
+  {
+   "id": "bd_home",
+   "en": "Home & Household",
+   "bn": "ঘর ও গৃহস্থালি",
+   "wordCount": 28
+  },
+  {
+   "id": "school",
+   "en": "School & Play",
+   "bn": "স্কুল ও খেলাধুলা",
+   "wordCount": 28
+  },
+  {
+   "id": "market",
+   "en": "Shops & Shopping",
+   "bn": "দোকানপাট ও কেনাকাটা",
+   "wordCount": 28
+  },
+  {
+   "id": "nature",
+   "en": "Nature & Weather",
+   "bn": "প্রকৃতি ও আবহাওয়া",
+   "wordCount": 28
+  },
+  {
+   "id": "animals",
+   "en": "Animals",
+   "bn": "প্রাণী",
+   "wordCount": 28
+  },
+  {
+   "id": "jobs",
+   "en": "Jobs & People",
+   "bn": "পেশা ও মানুষ",
+   "wordCount": 28
+  },
+  {
+   "id": "food_world",
+   "en": "Food Around the World",
+   "bn": "বিশ্বের খাবার",
+   "wordCount": 28
+  },
+  {
+   "id": "objects",
+   "en": "Everyday Objects",
+   "bn": "দৈনন্দিন জিনিস",
+   "wordCount": 28
+  },
+  {
+   "id": "world_places",
+   "en": "Famous Places",
+   "bn": "বিখ্যাত জায়গা",
+   "wordCount": 28
+  },
+  {
+   "id": "sports",
+   "en": "Sports & Games",
+   "bn": "খেলাধুলা ও খেলা",
+   "wordCount": 28
+  },
+  {
+   "id": "clothing",
+   "en": "Clothes & Accessories",
+   "bn": "পোশাক ও অনুষঙ্গ",
+   "wordCount": 28
+  },
+  {
+   "id": "events",
+   "en": "Common Events & Situations",
+   "bn": "সাধারণ ঘটনা ও পরিস্থিতি",
+   "wordCount": 28
+  }
+ ],
+ "words": [
+  {
+   "id": "rickshaw",
+   "en": "Rickshaw",
+   "bn": "রিকশা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life",
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "cng",
+   "en": "CNG",
+   "bn": "সিএনজি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "tea_stall",
+   "en": "Tea Stall",
+   "bn": "চায়ের দোকান",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "bazar",
+   "en": "Bazar",
+   "bn": "বাজার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "grocery_shop",
+   "en": "Grocery Shop",
+   "bn": "মুদির দোকান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "mosque",
+   "en": "Mosque",
+   "bn": "মসজিদ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "school",
+   "en": "School",
+   "bn": "স্কুল",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "coaching_centre",
+   "en": "Coaching Centre",
+   "bn": "কোচিং সেন্টার",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "pharmacy",
+   "en": "Pharmacy",
+   "bn": "ফার্মেসি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life",
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "salon",
+   "en": "Salon",
+   "bn": "স্যালুন",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "tailor_shop",
+   "en": "Tailor Shop",
+   "bn": "দর্জির দোকান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "street_vendor",
+   "en": "Street Vendor",
+   "bn": "ফেরিওয়ালা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "ferry_ghat",
+   "en": "Ferry Ghat",
+   "bn": "ফেরিঘাট",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "bus_stop",
+   "en": "Bus Stop",
+   "bn": "বাসস্ট্যান্ড",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "rainy_day",
+   "en": "Rainy Day",
+   "bn": "বৃষ্টির দিন",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "power_cut",
+   "en": "Power Cut",
+   "bn": "বিদ্যুৎ চলে যাওয়া",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "water_tank",
+   "en": "Water Tank",
+   "bn": "পানির ট্যাংক",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "rooftop",
+   "en": "Rooftop",
+   "bn": "ছাদ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "neighbour",
+   "en": "Neighbour",
+   "bn": "প্রতিবেশী",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "wedding",
+   "en": "Wedding",
+   "bn": "বিয়ে",
+   "difficulty": "easy",
+   "categories": [
+    "bd_daily_life",
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "muezzin",
+   "en": "Muezzin",
+   "bn": "মুয়াজ্জিন",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "imam",
+   "en": "Imam",
+   "bn": "ইমাম",
+   "difficulty": "medium",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "wedding_caterer",
+   "en": "Wedding Caterer",
+   "bn": "বিয়ের খাবারের আয়োজনকারী",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "landlord",
+   "en": "Landlord",
+   "bn": "বাড়িওয়ালা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "caretaker",
+   "en": "Caretaker",
+   "bn": "কেয়ারটেকার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "village_doctor",
+   "en": "Village Doctor",
+   "bn": "গ্রাম্য ডাক্তার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "courier_office",
+   "en": "Courier Office",
+   "bn": "কুরিয়ার অফিস",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "community_clinic",
+   "en": "Community Clinic",
+   "bn": "কমিউনিটি ক্লিনিক",
+   "difficulty": "hard",
+   "categories": [
+    "bd_daily_life"
+   ],
+   "image": null
+  },
+  {
+   "id": "kacchi_biryani",
+   "en": "Kacchi Biryani",
+   "bn": "কাচ্চি বিরিয়ানি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "tehari",
+   "en": "Tehari",
+   "bn": "তেহারি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "fuchka",
+   "en": "Fuchka",
+   "bn": "ফুচকা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "chotpoti",
+   "en": "Chotpoti",
+   "bn": "চটপটি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "jhalmuri",
+   "en": "Jhalmuri",
+   "bn": "ঝালমুড়ি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "singara",
+   "en": "Singara",
+   "bn": "সিঙ্গারা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "samosa",
+   "en": "Samosa",
+   "bn": "সমুচা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "pitha",
+   "en": "Pitha",
+   "bn": "পিঠা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "bhapa_pitha",
+   "en": "Bhapa Pitha",
+   "bn": "ভাপা পিঠা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "patishapta",
+   "en": "Patishapta",
+   "bn": "পাটিসাপটা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "panta_bhat",
+   "en": "Panta Bhat",
+   "bn": "পান্তা ভাত",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "hilsa",
+   "en": "Hilsa",
+   "bn": "ইলিশ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "shutki",
+   "en": "Shutki",
+   "bn": "শুঁটকি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "dal_bhat",
+   "en": "Dal-Bhat",
+   "bn": "ডাল-ভাত",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "khichuri",
+   "en": "Khichuri",
+   "bn": "খিচুড়ি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "paratha",
+   "en": "Paratha",
+   "bn": "পরোটা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "halim",
+   "en": "Halim",
+   "bn": "হালিম",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "borhani",
+   "en": "Borhani",
+   "bn": "বোরহানি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "mishti_doi",
+   "en": "Mishti Doi",
+   "bn": "মিষ্টি দই",
+   "difficulty": "easy",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "rasgulla",
+   "en": "Rasgulla",
+   "bn": "রসগোল্লা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "chomchom",
+   "en": "Chomchom",
+   "bn": "চমচম",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "jilapi",
+   "en": "Jilapi",
+   "bn": "জিলাপি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "puri",
+   "en": "Puri",
+   "bn": "পুরি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "beguni",
+   "en": "Beguni",
+   "bn": "বেগুনি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "mezbani_beef",
+   "en": "Mezbani Beef",
+   "bn": "মেজবানি গরুর মাংস",
+   "difficulty": "medium",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "bakarkhani",
+   "en": "Bakarkhani",
+   "bn": "বাকরখানি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "chui_jhal",
+   "en": "Chui Jhal",
+   "bn": "চুই ঝাল",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "shutki_bhorta",
+   "en": "Shutki Bhorta",
+   "bn": "শুঁটকি ভর্তা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "puli_pitha",
+   "en": "Puli Pitha",
+   "bn": "পুলি পিঠা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "dudh_chitoi",
+   "en": "Dudh Chitoi",
+   "bn": "দুধ চিতই",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "kalo_bhuna",
+   "en": "Kalo Bhuna",
+   "bn": "কালো ভুনা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "muri_ghonto",
+   "en": "Muri Ghonto",
+   "bn": "মুড়িঘণ্ট",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "hog_plum_pickle",
+   "en": "Hog Plum Pickle",
+   "bn": "আমড়া আচার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_food"
+   ],
+   "image": null
+  },
+  {
+   "id": "coxs_bazar",
+   "en": "Cox's Bazar",
+   "bn": "কক্সবাজার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "saint_martin",
+   "en": "Saint Martin",
+   "bn": "সেন্ট মার্টিন",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "sundarbans",
+   "en": "Sundarbans",
+   "bn": "সুন্দরবন",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "sajek",
+   "en": "Sajek",
+   "bn": "সাজেক",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "kuakata",
+   "en": "Kuakata",
+   "bn": "কুয়াকাটা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "lalbagh_fort",
+   "en": "Lalbagh Fort",
+   "bn": "লালবাগ কেল্লা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "ahsan_manzil",
+   "en": "Ahsan Manzil",
+   "bn": "আহসান মঞ্জিল",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "national_zoo",
+   "en": "National Zoo",
+   "bn": "জাতীয় চিড়িয়াখানা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "national_museum",
+   "en": "National Museum",
+   "bn": "জাতীয় জাদুঘর",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "hatirjheel",
+   "en": "Hatirjheel",
+   "bn": "হাতিরঝিল",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "ramna_park",
+   "en": "Ramna Park",
+   "bn": "রমনা পার্ক",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "national_parliament",
+   "en": "National Parliament",
+   "bn": "জাতীয় সংসদ ভবন",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "padma_bridge",
+   "en": "Padma Bridge",
+   "bn": "পদ্মা সেতু",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "jaflong",
+   "en": "Jaflong",
+   "bn": "জাফলং",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "tea_garden",
+   "en": "Tea Garden",
+   "bn": "চা-বাগান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places",
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "kaptai_lake",
+   "en": "Kaptai Lake",
+   "bn": "কাপ্তাই হ্রদ",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "shahjalal_shrine",
+   "en": "Shahjalal Shrine",
+   "bn": "হযরত শাহজালাল (র.) মাজার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "shat_gombuj_mosque",
+   "en": "Shat Gombuj Mosque",
+   "bn": "ষাট গম্বুজ মসজিদ",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "new_market",
+   "en": "New Market",
+   "bn": "নিউ মার্কেট",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "sadarghat",
+   "en": "Sadarghat",
+   "bn": "সদরঘাট",
+   "difficulty": "easy",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "mahasthangarh",
+   "en": "Mahasthangarh",
+   "bn": "মহাস্থানগড়",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "paharpur",
+   "en": "Paharpur",
+   "bn": "পাহাড়পুর",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "mainamati",
+   "en": "Mainamati",
+   "bn": "ময়নামতি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "bichanakandi",
+   "en": "Bichanakandi",
+   "bn": "বিছানাকান্দি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "ratargul",
+   "en": "Ratargul",
+   "bn": "রাতারগুল",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "tanguar_haor",
+   "en": "Tanguar Haor",
+   "bn": "টাঙ্গুয়ার হাওর",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "nikli_haor",
+   "en": "Nikli Haor",
+   "bn": "নিকলী হাওর",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "kantajew_temple",
+   "en": "Kantajew Temple",
+   "bn": "কান্তজির মন্দির",
+   "difficulty": "hard",
+   "categories": [
+    "bd_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "local_bus",
+   "en": "Local Bus",
+   "bn": "লোকাল বাস",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "double_decker_bus",
+   "en": "Double-Decker Bus",
+   "bn": "দোতলা বাস",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "launch",
+   "en": "Launch",
+   "bn": "লঞ্চ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "train",
+   "en": "Train",
+   "bn": "ট্রেন",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "metro_rail",
+   "en": "Metro Rail",
+   "bn": "মেট্রোরেল",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "cng_auto_rickshaw",
+   "en": "CNG Auto-Rickshaw",
+   "bn": "সিএনজি অটোরিকশা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "easy_bike",
+   "en": "Easy Bike",
+   "bn": "ইজিবাইক",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "van",
+   "en": "Van",
+   "bn": "ভ্যান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "motorcycle",
+   "en": "Motorcycle",
+   "bn": "মোটরসাইকেল",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_bus",
+   "en": "School Bus",
+   "bn": "স্কুল বাস",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "ambulance",
+   "en": "Ambulance",
+   "bn": "অ্যাম্বুলেন্স",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "truck",
+   "en": "Truck",
+   "bn": "ট্রাক",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "pickup_van",
+   "en": "Pickup Van",
+   "bn": "পিকআপ ভ্যান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "ferry",
+   "en": "Ferry",
+   "bn": "ফেরি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "cycle",
+   "en": "Cycle",
+   "bn": "সাইকেল",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "boat",
+   "en": "Boat",
+   "bn": "নৌকা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "horse_cart",
+   "en": "Horse Cart",
+   "bn": "ঘোড়ার গাড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "ride_sharing_bike",
+   "en": "Ride-Sharing Bike",
+   "bn": "রাইড শেয়ারিং বাইক",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "airport_shuttle",
+   "en": "Airport Shuttle",
+   "bn": "বিমানবন্দরের বাস",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "rickshaw_garage",
+   "en": "Rickshaw Garage",
+   "bn": "রিকশার গ্যারেজ",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "engine_boat",
+   "en": "Engine Boat",
+   "bn": "ইঞ্জিনচালিত নৌকা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "trawler",
+   "en": "Trawler",
+   "bn": "ট্রলার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "goods_train",
+   "en": "Goods Train",
+   "bn": "মালবাহী ট্রেন",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "railway_crossing",
+   "en": "Railway Crossing",
+   "bn": "রেলক্রসিং",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "bus_counter",
+   "en": "Bus Counter",
+   "bn": "বাস কাউন্টার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "tempo",
+   "en": "Tempo",
+   "bn": "টেম্পু",
+   "difficulty": "medium",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "human_hauler",
+   "en": "Human Hauler",
+   "bn": "হিউম্যান হলার",
+   "difficulty": "hard",
+   "categories": [
+    "bd_transport"
+   ],
+   "image": null
+  },
+  {
+   "id": "pohela_boishakh",
+   "en": "Pohela Boishakh",
+   "bn": "পহেলা বৈশাখ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "eid",
+   "en": "Eid",
+   "bn": "ঈদ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "durga_puja",
+   "en": "Durga Puja",
+   "bn": "দুর্গাপূজা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "victory_day",
+   "en": "Victory Day",
+   "bn": "বিজয় দিবস",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "independence_day",
+   "en": "Independence Day",
+   "bn": "স্বাধীনতা দিবস",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "language_martyrs_day",
+   "en": "Language Martyrs' Day",
+   "bn": "শহীদ দিবস",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "book_fair",
+   "en": "Book Fair",
+   "bn": "বইমেলা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "boishakhi_mela",
+   "en": "Boishakhi Mela",
+   "bn": "বৈশাখী মেলা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "wedding_holud",
+   "en": "Wedding Holud",
+   "bn": "গায়ে হলুদ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "nabanna",
+   "en": "Nabanna",
+   "bn": "নবান্ন",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "cricket_match",
+   "en": "Cricket Match",
+   "bn": "ক্রিকেট ম্যাচ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "village_fair",
+   "en": "Village Fair",
+   "bn": "গ্রাম্য মেলা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "jatra",
+   "en": "Jatra",
+   "bn": "যাত্রাপালা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "baul_song",
+   "en": "Baul Song",
+   "bn": "বাউল গান",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "rickshaw_art",
+   "en": "Rickshaw Art",
+   "bn": "রিকশা আর্ট",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "kite_flying",
+   "en": "Kite Flying",
+   "bn": "ঘুড়ি ওড়ানো",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture",
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "mehendi",
+   "en": "Mehendi",
+   "bn": "মেহেদি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "shakrain",
+   "en": "Shakrain",
+   "bn": "সাকরাইন",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "jamdani",
+   "en": "Jamdani",
+   "bn": "জামদানি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "nakshi_kantha",
+   "en": "Nakshi Kantha",
+   "bn": "নকশিকাঁথা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "poush_mela",
+   "en": "Poush Mela",
+   "bn": "পৌষ মেলা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "gambhira",
+   "en": "Gambhira",
+   "bn": "গম্ভীরা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "bhawaiya_song",
+   "en": "Bhawaiya Song",
+   "bn": "ভাওয়াইয়া গান",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "jari_gaan",
+   "en": "Jari Gaan",
+   "bn": "জারি গান",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "sari_gaan",
+   "en": "Sari Gaan",
+   "bn": "সারি গান",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "alpana",
+   "en": "Alpana",
+   "bn": "আল্পনা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "pottery_fair",
+   "en": "Pottery Fair",
+   "bn": "মাটির জিনিসের মেলা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "traditional_boat_race",
+   "en": "Traditional Boat Race",
+   "bn": "নৌকাবাইচ",
+   "difficulty": "hard",
+   "categories": [
+    "bd_culture"
+   ],
+   "image": null
+  },
+  {
+   "id": "mosquito_net",
+   "en": "Mosquito Net",
+   "bn": "মশারি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "plastic_chair",
+   "en": "Plastic Chair",
+   "bn": "প্লাস্টিকের চেয়ার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "water_filter",
+   "en": "Water Filter",
+   "bn": "পানির ফিল্টার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "rice_cooker",
+   "en": "Rice Cooker",
+   "bn": "রাইস কুকার",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "pressure_cooker",
+   "en": "Pressure Cooker",
+   "bn": "প্রেশার কুকার",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "ceiling_fan",
+   "en": "Ceiling Fan",
+   "bn": "সিলিং ফ্যান",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "hand_fan",
+   "en": "Hand Fan",
+   "bn": "হাতপাখা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "tube_well",
+   "en": "Tube Well",
+   "bn": "নলকূপ",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "water_jar",
+   "en": "Water Jar",
+   "bn": "পানির জার",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "kerosene_lamp",
+   "en": "Kerosene Lamp",
+   "bn": "কুপি বাতি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "lungi",
+   "en": "Lungi",
+   "bn": "লুঙ্গি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home",
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "gamcha",
+   "en": "Gamcha",
+   "bn": "গামছা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "paan_dan",
+   "en": "Paan Dan",
+   "bn": "পানের বাটা",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "tiffin_box",
+   "en": "Tiffin Box",
+   "bn": "টিফিন বক্স",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "broom",
+   "en": "Broom",
+   "bn": "ঝাড়ু",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "bucket",
+   "en": "Bucket",
+   "bn": "বালতি",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "pillow",
+   "en": "Pillow",
+   "bn": "বালিশ",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "mattress",
+   "en": "Mattress",
+   "bn": "তোশক",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "clothesline",
+   "en": "Clothesline",
+   "bn": "কাপড় শুকানোর দড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "umbrella",
+   "en": "Umbrella",
+   "bn": "ছাতা",
+   "difficulty": "easy",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "kulo",
+   "en": "Kulo",
+   "bn": "কুলা",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "dhenki",
+   "en": "Dhenki",
+   "bn": "ঢেঁকি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "shital_pati",
+   "en": "Shital Pati",
+   "bn": "শীতল পাটি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "piri",
+   "en": "Piri",
+   "bn": "পিঁড়ি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "hurricane_lantern",
+   "en": "Hurricane Lantern",
+   "bn": "হ্যারিকেন",
+   "difficulty": "medium",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "earthen_water_pot",
+   "en": "Earthen Water Pot",
+   "bn": "মাটির কলস",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "chatai",
+   "en": "Chatai",
+   "bn": "চাটাই",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "jute_rope",
+   "en": "Jute Rope",
+   "bn": "পাটের দড়ি",
+   "difficulty": "hard",
+   "categories": [
+    "bd_home"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_bag",
+   "en": "School Bag",
+   "bn": "স্কুল ব্যাগ",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "blackboard",
+   "en": "Blackboard",
+   "bn": "ব্ল্যাকবোর্ড",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "chalk",
+   "en": "Chalk",
+   "bn": "চক",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "pencil",
+   "en": "Pencil",
+   "bn": "পেন্সিল",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "eraser",
+   "en": "Eraser",
+   "bn": "রাবার",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "lunchbox",
+   "en": "Lunchbox",
+   "bn": "টিফিন বক্স",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "water_bottle",
+   "en": "Water Bottle",
+   "bn": "পানির বোতল",
+   "difficulty": "easy",
+   "categories": [
+    "school",
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "homework",
+   "en": "Homework",
+   "bn": "বাড়ির কাজ",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "exam_hall",
+   "en": "Exam Hall",
+   "bn": "পরীক্ষার হল",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "report_card",
+   "en": "Report Card",
+   "bn": "রিপোর্ট কার্ড",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "classroom",
+   "en": "Classroom",
+   "bn": "শ্রেণিকক্ষ",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "library",
+   "en": "Library",
+   "bn": "লাইব্রেরি",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "playground",
+   "en": "Playground",
+   "bn": "খেলার মাঠ",
+   "difficulty": "easy",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_bell",
+   "en": "School Bell",
+   "bn": "স্কুলের ঘণ্টা",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "cricket_bat",
+   "en": "Cricket Bat",
+   "bn": "ক্রিকেট ব্যাট",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "football",
+   "en": "Football",
+   "bn": "ফুটবল",
+   "difficulty": "easy",
+   "categories": [
+    "school",
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "badminton_racket",
+   "en": "Badminton Racket",
+   "bn": "ব্যাডমিন্টন র‍্যাকেট",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "skipping_rope",
+   "en": "Skipping Rope",
+   "bn": "দড়িলাফের দড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "marbles",
+   "en": "Marbles",
+   "bn": "মার্বেল",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "ludo",
+   "en": "Ludo",
+   "bn": "লুডু",
+   "difficulty": "easy",
+   "categories": [
+    "school",
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "geometry_box",
+   "en": "Geometry Box",
+   "bn": "জ্যামিতি বক্স",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "globe",
+   "en": "Globe",
+   "bn": "গ্লোব",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_debate",
+   "en": "School Debate",
+   "bn": "স্কুল বিতর্ক",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "science_fair",
+   "en": "Science Fair",
+   "bn": "বিজ্ঞান মেলা",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "annual_sports_day",
+   "en": "Annual Sports Day",
+   "bn": "বার্ষিক ক্রীড়া প্রতিযোগিতা",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_magazine",
+   "en": "School Magazine",
+   "bn": "স্কুল ম্যাগাজিন",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_monitor",
+   "en": "School Monitor",
+   "bn": "ক্লাস ক্যাপ্টেন",
+   "difficulty": "medium",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "practical_exam",
+   "en": "Practical Exam",
+   "bn": "ব্যবহারিক পরীক্ষা",
+   "difficulty": "hard",
+   "categories": [
+    "school"
+   ],
+   "image": null
+  },
+  {
+   "id": "supermarket",
+   "en": "Supermarket",
+   "bn": "সুপারমার্কেট",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "clothing_store",
+   "en": "Clothing Store",
+   "bn": "কাপড়ের দোকান",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "fish_market",
+   "en": "Fish Market",
+   "bn": "মাছের বাজার",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "vegetable_market",
+   "en": "Vegetable Market",
+   "bn": "সবজির বাজার",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "bookshop",
+   "en": "Bookshop",
+   "bn": "বইয়ের দোকান",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "sweet_shop",
+   "en": "Sweet Shop",
+   "bn": "মিষ্টির দোকান",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "bakery",
+   "en": "Bakery",
+   "bn": "বেকারি",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "restaurant",
+   "en": "Restaurant",
+   "bn": "রেস্তোরাঁ",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "street_food_cart",
+   "en": "Street Food Cart",
+   "bn": "ফুচকার/স্ট্রিট ফুডের গাড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "shopping_mall",
+   "en": "Shopping Mall",
+   "bn": "শপিং মল",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "cashier",
+   "en": "Cashier",
+   "bn": "ক্যাশিয়ার",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "shopping_basket",
+   "en": "Shopping Basket",
+   "bn": "কেনাকাটার ঝুড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "price_tag",
+   "en": "Price Tag",
+   "bn": "দামের ট্যাগ",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "bargaining",
+   "en": "Bargaining",
+   "bn": "দরদাম",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "delivery_rider",
+   "en": "Delivery Rider",
+   "bn": "ডেলিভারি রাইডার",
+   "difficulty": "medium",
+   "categories": [
+    "market",
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "mobile_recharge_shop",
+   "en": "Mobile Recharge Shop",
+   "bn": "মোবাইল রিচার্জের দোকান",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "hardware_store",
+   "en": "Hardware Store",
+   "bn": "হার্ডওয়্যারের দোকান",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "fruit_seller",
+   "en": "Fruit Seller",
+   "bn": "ফল বিক্রেতা",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "butcher_shop",
+   "en": "Butcher Shop",
+   "bn": "মাংসের দোকান",
+   "difficulty": "easy",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "wholesale_market",
+   "en": "Wholesale Market",
+   "bn": "পাইকারি বাজার",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "pawn_shop",
+   "en": "Pawn Shop",
+   "bn": "বন্ধকী দোকান",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "auction",
+   "en": "Auction",
+   "bn": "নিলাম",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "fish_auction",
+   "en": "Fish Auction",
+   "bn": "মাছের আড়ত",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "cold_storage",
+   "en": "Cold Storage",
+   "bn": "হিমাগার",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "warehouse",
+   "en": "Warehouse",
+   "bn": "গুদাম",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "fitting_room",
+   "en": "Fitting Room",
+   "bn": "কাপড় বদলানোর ঘর",
+   "difficulty": "medium",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "shopping_receipt",
+   "en": "Shopping Receipt",
+   "bn": "কেনাকাটার রসিদ",
+   "difficulty": "hard",
+   "categories": [
+    "market"
+   ],
+   "image": null
+  },
+  {
+   "id": "rain",
+   "en": "Rain",
+   "bn": "বৃষ্টি",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "thunderstorm",
+   "en": "Thunderstorm",
+   "bn": "বজ্রঝড়",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "flood",
+   "en": "Flood",
+   "bn": "বন্যা",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "cyclone",
+   "en": "Cyclone",
+   "bn": "ঘূর্ণিঝড়",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "rainbow",
+   "en": "Rainbow",
+   "bn": "রংধনু",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "river",
+   "en": "River",
+   "bn": "নদী",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "pond",
+   "en": "Pond",
+   "bn": "পুকুর",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "sea_beach",
+   "en": "Sea Beach",
+   "bn": "সমুদ্রসৈকত",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "forest",
+   "en": "Forest",
+   "bn": "জঙ্গল",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "paddy_field",
+   "en": "Paddy Field",
+   "bn": "ধানক্ষেত",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "waterfall",
+   "en": "Waterfall",
+   "bn": "ঝরনা",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "mountain",
+   "en": "Mountain",
+   "bn": "পাহাড়",
+   "difficulty": "easy",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "sunset",
+   "en": "Sunset",
+   "bn": "সূর্যাস্ত",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "full_moon",
+   "en": "Full Moon",
+   "bn": "পূর্ণিমা",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "fog",
+   "en": "Fog",
+   "bn": "কুয়াশা",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "winter_morning",
+   "en": "Winter Morning",
+   "bn": "শীতের সকাল",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "summer_heat",
+   "en": "Summer Heat",
+   "bn": "গরমের দিন",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "mango_tree",
+   "en": "Mango Tree",
+   "bn": "আমগাছ",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "lotus",
+   "en": "Lotus",
+   "bn": "পদ্মফুল",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "mangrove_forest",
+   "en": "Mangrove Forest",
+   "bn": "ম্যানগ্রোভ বন",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "tidal_wave",
+   "en": "Tidal Wave",
+   "bn": "জলোচ্ছ্বাস",
+   "difficulty": "medium",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "estuary",
+   "en": "Estuary",
+   "bn": "নদীর মোহনা",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "wetland",
+   "en": "Wetland",
+   "bn": "জলাভূমি",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "sandbar",
+   "en": "Sandbar",
+   "bn": "চর",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "dew",
+   "en": "Dew",
+   "bn": "শিশির",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "eclipse",
+   "en": "Eclipse",
+   "bn": "গ্রহণ",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "landslide",
+   "en": "Landslide",
+   "bn": "ভূমিধস",
+   "difficulty": "hard",
+   "categories": [
+    "nature"
+   ],
+   "image": null
+  },
+  {
+   "id": "cat",
+   "en": "Cat",
+   "bn": "বিড়াল",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "dog",
+   "en": "Dog",
+   "bn": "কুকুর",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "cow",
+   "en": "Cow",
+   "bn": "গরু",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "goat",
+   "en": "Goat",
+   "bn": "ছাগল",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "chicken",
+   "en": "Chicken",
+   "bn": "মুরগি",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "duck",
+   "en": "Duck",
+   "bn": "হাঁস",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "crow",
+   "en": "Crow",
+   "bn": "কাক",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "pigeon",
+   "en": "Pigeon",
+   "bn": "কবুতর",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "fish",
+   "en": "Fish",
+   "bn": "মাছ",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "tiger",
+   "en": "Tiger",
+   "bn": "বাঘ",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "elephant",
+   "en": "Elephant",
+   "bn": "হাতি",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "monkey",
+   "en": "Monkey",
+   "bn": "বানর",
+   "difficulty": "easy",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "snake",
+   "en": "Snake",
+   "bn": "সাপ",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "frog",
+   "en": "Frog",
+   "bn": "ব্যাঙ",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "butterfly",
+   "en": "Butterfly",
+   "bn": "প্রজাপতি",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "dolphin",
+   "en": "Dolphin",
+   "bn": "ডলফিন",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "penguin",
+   "en": "Penguin",
+   "bn": "পেঙ্গুইন",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "lion",
+   "en": "Lion",
+   "bn": "সিংহ",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "rabbit",
+   "en": "Rabbit",
+   "bn": "খরগোশ",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "horse",
+   "en": "Horse",
+   "bn": "ঘোড়া",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "kingfisher",
+   "en": "Kingfisher",
+   "bn": "মাছরাঙা",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "heron",
+   "en": "Heron",
+   "bn": "বক",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "mongoose",
+   "en": "Mongoose",
+   "bn": "বেজি",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "monitor_lizard",
+   "en": "Monitor Lizard",
+   "bn": "গুইসাপ",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "jackal",
+   "en": "Jackal",
+   "bn": "শেয়াল",
+   "difficulty": "medium",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "porcupine",
+   "en": "Porcupine",
+   "bn": "সজারু",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "otter",
+   "en": "Otter",
+   "bn": "ভোঁদড়",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "woodpecker",
+   "en": "Woodpecker",
+   "bn": "কাঠঠোকরা",
+   "difficulty": "hard",
+   "categories": [
+    "animals"
+   ],
+   "image": null
+  },
+  {
+   "id": "teacher",
+   "en": "Teacher",
+   "bn": "শিক্ষক",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "doctor",
+   "en": "Doctor",
+   "bn": "ডাক্তার",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "nurse",
+   "en": "Nurse",
+   "bn": "নার্স",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "police_officer",
+   "en": "Police Officer",
+   "bn": "পুলিশ",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "firefighter",
+   "en": "Firefighter",
+   "bn": "ফায়ার সার্ভিস কর্মী",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "farmer",
+   "en": "Farmer",
+   "bn": "কৃষক",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "driver",
+   "en": "Driver",
+   "bn": "চালক",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "shopkeeper",
+   "en": "Shopkeeper",
+   "bn": "দোকানদার",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "chef",
+   "en": "Chef",
+   "bn": "রাঁধুনি",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "cricket_player",
+   "en": "Cricket Player",
+   "bn": "ক্রিকেট খেলোয়াড়",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "singer",
+   "en": "Singer",
+   "bn": "গায়ক",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "actor",
+   "en": "Actor",
+   "bn": "অভিনেতা",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "photographer",
+   "en": "Photographer",
+   "bn": "ফটোগ্রাফার",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "tailor",
+   "en": "Tailor",
+   "bn": "দর্জি",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "barber",
+   "en": "Barber",
+   "bn": "নাপিত",
+   "difficulty": "easy",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "fisherman",
+   "en": "Fisherman",
+   "bn": "জেলে",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "construction_worker",
+   "en": "Construction Worker",
+   "bn": "নির্মাণশ্রমিক",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "bus_conductor",
+   "en": "Bus Conductor",
+   "bn": "বাস কন্ডাক্টর",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "pilot",
+   "en": "Pilot",
+   "bn": "বিমানচালক",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "blacksmith",
+   "en": "Blacksmith",
+   "bn": "কামার",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "potter",
+   "en": "Potter",
+   "bn": "কুমার",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "weaver",
+   "en": "Weaver",
+   "bn": "তাঁতি",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "boatman",
+   "en": "Boatman",
+   "bn": "মাঝি",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "midwife",
+   "en": "Midwife",
+   "bn": "ধাত্রী",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "carpenter",
+   "en": "Carpenter",
+   "bn": "কাঠমিস্ত্রি",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "goldsmith",
+   "en": "Goldsmith",
+   "bn": "স্বর্ণকার",
+   "difficulty": "hard",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "street_performer",
+   "en": "Street Performer",
+   "bn": "পথশিল্পী",
+   "difficulty": "medium",
+   "categories": [
+    "jobs"
+   ],
+   "image": null
+  },
+  {
+   "id": "pizza",
+   "en": "Pizza",
+   "bn": "পিজা",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "burger",
+   "en": "Burger",
+   "bn": "বার্গার",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "french_fries",
+   "en": "French Fries",
+   "bn": "ফ্রেঞ্চ ফ্রাই",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "sandwich",
+   "en": "Sandwich",
+   "bn": "স্যান্ডউইচ",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "noodles",
+   "en": "Noodles",
+   "bn": "নুডলস",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "pasta",
+   "en": "Pasta",
+   "bn": "পাস্তা",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "sushi",
+   "en": "Sushi",
+   "bn": "সুশি",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "tacos",
+   "en": "Tacos",
+   "bn": "টাকোস",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "pancake",
+   "en": "Pancake",
+   "bn": "প্যানকেক",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "donut",
+   "en": "Donut",
+   "bn": "ডোনাট",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "ice_cream",
+   "en": "Ice Cream",
+   "bn": "আইসক্রিম",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "popcorn",
+   "en": "Popcorn",
+   "bn": "পপকর্ন",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "chocolate",
+   "en": "Chocolate",
+   "bn": "চকলেট",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "cake",
+   "en": "Cake",
+   "bn": "কেক",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "fried_chicken",
+   "en": "Fried Chicken",
+   "bn": "ফ্রাইড চিকেন",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "hot_dog",
+   "en": "Hot Dog",
+   "bn": "হট ডগ",
+   "difficulty": "easy",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "soup",
+   "en": "Soup",
+   "bn": "স্যুপ",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "mango_juice",
+   "en": "Mango Juice",
+   "bn": "আমের জুস",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "milkshake",
+   "en": "Milkshake",
+   "bn": "মিল্কশেক",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "coffee",
+   "en": "Coffee",
+   "bn": "কফি",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "ramen",
+   "en": "Ramen",
+   "bn": "রামেন",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "croissant",
+   "en": "Croissant",
+   "bn": "ক্রসাঁ",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "paella",
+   "en": "Paella",
+   "bn": "পায়েয়া",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "dumpling",
+   "en": "Dumpling",
+   "bn": "ডাম্পলিং",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "falafel",
+   "en": "Falafel",
+   "bn": "ফালাফেল",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "lasagna",
+   "en": "Lasagna",
+   "bn": "লাসানিয়া",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "kimchi",
+   "en": "Kimchi",
+   "bn": "কিমচি",
+   "difficulty": "hard",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "cheesecake",
+   "en": "Cheesecake",
+   "bn": "চিজকেক",
+   "difficulty": "medium",
+   "categories": [
+    "food_world"
+   ],
+   "image": null
+  },
+  {
+   "id": "mobile_phone",
+   "en": "Mobile Phone",
+   "bn": "মোবাইল ফোন",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "television",
+   "en": "Television",
+   "bn": "টেলিভিশন",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "laptop",
+   "en": "Laptop",
+   "bn": "ল্যাপটপ",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "headphones",
+   "en": "Headphones",
+   "bn": "হেডফোন",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "camera",
+   "en": "Camera",
+   "bn": "ক্যামেরা",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "clock",
+   "en": "Clock",
+   "bn": "ঘড়ি",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "mirror",
+   "en": "Mirror",
+   "bn": "আয়না",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "toothbrush",
+   "en": "Toothbrush",
+   "bn": "টুথব্রাশ",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "sunglasses",
+   "en": "Sunglasses",
+   "bn": "সানগ্লাস",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "suitcase",
+   "en": "Suitcase",
+   "bn": "স্যুটকেস",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "flashlight",
+   "en": "Flashlight",
+   "bn": "টর্চলাইট",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "refrigerator",
+   "en": "Refrigerator",
+   "bn": "ফ্রিজ",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "washing_machine",
+   "en": "Washing Machine",
+   "bn": "ওয়াশিং মেশিন",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "microwave",
+   "en": "Microwave",
+   "bn": "মাইক্রোওয়েভ",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "sewing_machine",
+   "en": "Sewing Machine",
+   "bn": "সেলাই মেশিন",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "key",
+   "en": "Key",
+   "bn": "চাবি",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "lock",
+   "en": "Lock",
+   "bn": "তালা",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "wallet",
+   "en": "Wallet",
+   "bn": "মানিব্যাগ",
+   "difficulty": "easy",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "comb",
+   "en": "Comb",
+   "bn": "চিরুনি",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "binoculars",
+   "en": "Binoculars",
+   "bn": "দূরবীন",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "compass",
+   "en": "Compass",
+   "bn": "কম্পাস",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "thermos_flask",
+   "en": "Thermos Flask",
+   "bn": "থার্মোস",
+   "difficulty": "medium",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "stapler",
+   "en": "Stapler",
+   "bn": "স্ট্যাপলার",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "screwdriver",
+   "en": "Screwdriver",
+   "bn": "স্ক্রু ড্রাইভার",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "measuring_tape",
+   "en": "Measuring Tape",
+   "bn": "মাপার ফিতা",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "doorbell",
+   "en": "Doorbell",
+   "bn": "কলিং বেল",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "extension_cord",
+   "en": "Extension Cord",
+   "bn": "এক্সটেনশন তার",
+   "difficulty": "hard",
+   "categories": [
+    "objects"
+   ],
+   "image": null
+  },
+  {
+   "id": "eiffel_tower",
+   "en": "Eiffel Tower",
+   "bn": "আইফেল টাওয়ার",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "taj_mahal",
+   "en": "Taj Mahal",
+   "bn": "তাজমহল",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "great_wall_of_china",
+   "en": "Great Wall of China",
+   "bn": "চীনের মহাপ্রাচীর",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "burj_khalifa",
+   "en": "Burj Khalifa",
+   "bn": "বুর্জ খলিফা",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "statue_of_liberty",
+   "en": "Statue of Liberty",
+   "bn": "স্ট্যাচু অব লিবার্টি",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "disneyland",
+   "en": "Disneyland",
+   "bn": "ডিজনিল্যান্ড",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "mount_everest",
+   "en": "Mount Everest",
+   "bn": "মাউন্ট এভারেস্ট",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "pyramids_of_egypt",
+   "en": "Pyramids of Egypt",
+   "bn": "মিশরের পিরামিড",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "niagara_falls",
+   "en": "Niagara Falls",
+   "bn": "নায়াগ্রা জলপ্রপাত",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "big_ben",
+   "en": "Big Ben",
+   "bn": "বিগ বেন",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "colosseum",
+   "en": "Colosseum",
+   "bn": "কলোসিয়াম",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "dubai_airport",
+   "en": "Dubai Airport",
+   "bn": "দুবাই বিমানবন্দর",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "london",
+   "en": "London",
+   "bn": "লন্ডন",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "new_york",
+   "en": "New York",
+   "bn": "নিউ ইয়র্ক",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "tokyo",
+   "en": "Tokyo",
+   "bn": "টোকিও",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "paris",
+   "en": "Paris",
+   "bn": "প্যারিস",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "mecca",
+   "en": "Mecca",
+   "bn": "মক্কা",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "kashmir",
+   "en": "Kashmir",
+   "bn": "কাশ্মীর",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "maldives",
+   "en": "Maldives",
+   "bn": "মালদ্বীপ",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "singapore",
+   "en": "Singapore",
+   "bn": "সিঙ্গাপুর",
+   "difficulty": "easy",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "petra",
+   "en": "Petra",
+   "bn": "পেত্রা",
+   "difficulty": "medium",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "angkor_wat",
+   "en": "Angkor Wat",
+   "bn": "আংকর ভাট",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "stonehenge",
+   "en": "Stonehenge",
+   "bn": "স্টোনহেঞ্জ",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "mount_fuji",
+   "en": "Mount Fuji",
+   "bn": "মাউন্ট ফুজি",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "machu_picchu",
+   "en": "Machu Picchu",
+   "bn": "মাচু পিচু",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "great_barrier_reef",
+   "en": "Great Barrier Reef",
+   "bn": "গ্রেট ব্যারিয়ার রিফ",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "leaning_tower_of_pisa",
+   "en": "Leaning Tower of Pisa",
+   "bn": "পিসার হেলানো টাওয়ার",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "venice",
+   "en": "Venice",
+   "bn": "ভেনিস",
+   "difficulty": "hard",
+   "categories": [
+    "world_places"
+   ],
+   "image": null
+  },
+  {
+   "id": "cricket",
+   "en": "Cricket",
+   "bn": "ক্রিকেট",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "badminton",
+   "en": "Badminton",
+   "bn": "ব্যাডমিন্টন",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "volleyball",
+   "en": "Volleyball",
+   "bn": "ভলিবল",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "basketball",
+   "en": "Basketball",
+   "bn": "বাস্কেটবল",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "kabaddi",
+   "en": "Kabaddi",
+   "bn": "কাবাডি",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "chess",
+   "en": "Chess",
+   "bn": "দাবা",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "carrom",
+   "en": "Carrom",
+   "bn": "ক্যারম",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "hide_and_seek",
+   "en": "Hide and Seek",
+   "bn": "লুকোচুরি",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "dancing",
+   "en": "Dancing",
+   "bn": "নাচ",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "swimming",
+   "en": "Swimming",
+   "bn": "সাঁতার",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "cycling",
+   "en": "Cycling",
+   "bn": "সাইকেল চালানো",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "running_race",
+   "en": "Running Race",
+   "bn": "দৌড় প্রতিযোগিতা",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "table_tennis",
+   "en": "Table Tennis",
+   "bn": "টেবিল টেনিস",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "wrestling",
+   "en": "Wrestling",
+   "bn": "কুস্তি",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "skipping",
+   "en": "Skipping",
+   "bn": "দড়িলাফ",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "video_game",
+   "en": "Video Game",
+   "bn": "ভিডিও গেম",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "fishing",
+   "en": "Fishing",
+   "bn": "মাছ ধরা",
+   "difficulty": "easy",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "archery",
+   "en": "Archery",
+   "bn": "তীরন্দাজি",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "gymnastics",
+   "en": "Gymnastics",
+   "bn": "জিমন্যাস্টিকস",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "fencing",
+   "en": "Fencing",
+   "bn": "ফেন্সিং",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "polo",
+   "en": "Polo",
+   "bn": "পোলো",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "hockey",
+   "en": "Hockey",
+   "bn": "হকি",
+   "difficulty": "medium",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "squash",
+   "en": "Squash",
+   "bn": "স্কোয়াশ",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "rowing",
+   "en": "Rowing",
+   "bn": "নৌকা বাইচ",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "rugby",
+   "en": "Rugby",
+   "bn": "রাগবি",
+   "difficulty": "hard",
+   "categories": [
+    "sports"
+   ],
+   "image": null
+  },
+  {
+   "id": "shirt",
+   "en": "Shirt",
+   "bn": "শার্ট",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "t_shirt",
+   "en": "T-Shirt",
+   "bn": "টি-শার্ট",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "pants",
+   "en": "Pants",
+   "bn": "প্যান্ট",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "jeans",
+   "en": "Jeans",
+   "bn": "জিন্স",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "panjabi",
+   "en": "Panjabi",
+   "bn": "পাঞ্জাবি",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "saree",
+   "en": "Saree",
+   "bn": "শাড়ি",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "salwar_kameez",
+   "en": "Salwar Kameez",
+   "bn": "সালোয়ার-কামিজ",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "hijab",
+   "en": "Hijab",
+   "bn": "হিজাব",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "cap",
+   "en": "Cap",
+   "bn": "টুপি",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "shoes",
+   "en": "Shoes",
+   "bn": "জুতা",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "sandals",
+   "en": "Sandals",
+   "bn": "স্যান্ডেল",
+   "difficulty": "easy",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "socks",
+   "en": "Socks",
+   "bn": "মোজা",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "belt",
+   "en": "Belt",
+   "bn": "বেল্ট",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "watch",
+   "en": "Watch",
+   "bn": "হাতঘড়ি",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_uniform",
+   "en": "School Uniform",
+   "bn": "স্কুলের পোশাক",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "raincoat",
+   "en": "Raincoat",
+   "bn": "রেইনকোট",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "jacket",
+   "en": "Jacket",
+   "bn": "জ্যাকেট",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "scarf",
+   "en": "Scarf",
+   "bn": "মাফলার",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "wedding_dress",
+   "en": "Wedding Dress",
+   "bn": "বিয়ের পোশাক",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "kurta",
+   "en": "Kurta",
+   "bn": "কুর্তা",
+   "difficulty": "medium",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "waistcoat",
+   "en": "Waistcoat",
+   "bn": "কটি",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "petticoat",
+   "en": "Petticoat",
+   "bn": "সায়া",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "anklet",
+   "en": "Anklet",
+   "bn": "নূপুর",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "brooch",
+   "en": "Brooch",
+   "bn": "ব্রোচ",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "cufflinks",
+   "en": "Cufflinks",
+   "bn": "কাফলিংক",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "embroidery",
+   "en": "Embroidery",
+   "bn": "নকশিকাজ",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "loom",
+   "en": "Loom",
+   "bn": "তাঁত",
+   "difficulty": "hard",
+   "categories": [
+    "clothing"
+   ],
+   "image": null
+  },
+  {
+   "id": "birthday_party",
+   "en": "Birthday Party",
+   "bn": "জন্মদিনের অনুষ্ঠান",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "picnic",
+   "en": "Picnic",
+   "bn": "বনভোজন",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "school_assembly",
+   "en": "School Assembly",
+   "bn": "স্কুলের সমাবেশ",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "job_interview",
+   "en": "Job Interview",
+   "bn": "চাকরির ইন্টারভিউ",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "family_dinner",
+   "en": "Family Dinner",
+   "bn": "পারিবারিক রাতের খাবার",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "bus_journey",
+   "en": "Bus Journey",
+   "bn": "বাস ভ্রমণ",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "train_journey",
+   "en": "Train Journey",
+   "bn": "ট্রেন ভ্রমণ",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "power_outage",
+   "en": "Power Outage",
+   "bn": "বিদ্যুৎ চলে যাওয়া",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "rainy_afternoon",
+   "en": "Rainy Afternoon",
+   "bn": "বৃষ্টির বিকেল",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "shopping",
+   "en": "Shopping",
+   "bn": "কেনাকাটা",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "hospital_visit",
+   "en": "Hospital Visit",
+   "bn": "হাসপাতালে যাওয়া",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "football_match",
+   "en": "Football Match",
+   "bn": "ফুটবল ম্যাচ",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "exam_day",
+   "en": "Exam Day",
+   "bn": "পরীক্ষার দিন",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "holiday",
+   "en": "Holiday",
+   "bn": "ছুটির দিন",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "housewarming",
+   "en": "Housewarming",
+   "bn": "নতুন বাড়ির অনুষ্ঠান",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "surprise_party",
+   "en": "Surprise Party",
+   "bn": "সারপ্রাইজ পার্টি",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "lost_luggage",
+   "en": "Lost Luggage",
+   "bn": "হারানো লাগেজ",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "traffic_jam",
+   "en": "Traffic Jam",
+   "bn": "যানজট",
+   "difficulty": "easy",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "queue",
+   "en": "Queue",
+   "bn": "লাইন",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "naming_ceremony",
+   "en": "Naming Ceremony",
+   "bn": "নামকরণ অনুষ্ঠান",
+   "difficulty": "medium",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "household_milad",
+   "en": "Household Milad",
+   "bn": "মিলাদ মাহফিল",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "farewell_party",
+   "en": "Farewell Party",
+   "bn": "বিদায় অনুষ্ঠান",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "harvest_festival",
+   "en": "Harvest Festival",
+   "bn": "ফসল কাটার উৎসব",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "blood_donation_camp",
+   "en": "Blood Donation Camp",
+   "bn": "রক্তদান কর্মসূচি",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "charity_auction",
+   "en": "Charity Auction",
+   "bn": "দাতব্য নিলাম",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "cultural_programme",
+   "en": "Cultural Programme",
+   "bn": "সাংস্কৃতিক অনুষ্ঠান",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  },
+  {
+   "id": "village_arbitration",
+   "en": "Village Arbitration",
+   "bn": "গ্রাম্য সালিশ",
+   "difficulty": "hard",
+   "categories": [
+    "events"
+   ],
+   "image": null
+  }
+ ]
+}

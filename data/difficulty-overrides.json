@@ -1,0 +1,88 @@
+{
+  "_note": "Curated relabel pass. Target per 28-word category: 12 easy / 9 medium / 7 hard (bd_food has 33: 14/11/8). Easy = a child knows it. Medium = everyday for a teenager or adult. Hard = regional, specialist or rarely discussed.",
+  "bd_daily_life": {
+    "easy": ["Rickshaw", "CNG", "Tea Stall", "Bazar", "Pharmacy", "Salon", "Bus Stop", "Power Cut", "Rooftop", "Neighbour", "Wedding", "Mosque"],
+    "medium": ["Grocery Shop", "School", "Coaching Centre", "Tailor Shop", "Street Vendor", "Ferry Ghat", "Rainy Day", "Water Tank", "Imam"],
+    "hard": ["Muezzin", "Wedding Caterer", "Landlord", "Caretaker", "Village Doctor", "Courier Office", "Community Clinic"]
+  },
+  "bd_food": {
+    "easy": ["Kacchi Biryani", "Tehari", "Fuchka", "Chotpoti", "Jhalmuri", "Singara", "Samosa", "Pitha", "Panta Bhat", "Hilsa", "Shutki", "Khichuri", "Paratha", "Mishti Doi"],
+    "medium": ["Bhapa Pitha", "Patishapta", "Dal-Bhat", "Halim", "Borhani", "Rasgulla", "Chomchom", "Jilapi", "Puri", "Beguni", "Mezbani Beef"],
+    "hard": ["Bakarkhani", "Chui Jhal", "Shutki Bhorta", "Puli Pitha", "Dudh Chitoi", "Kalo Bhuna", "Muri Ghonto", "Hog Plum Pickle"]
+  },
+  "bd_places": {
+    "easy": ["Cox's Bazar", "Sundarbans", "National Zoo", "Padma Bridge", "National Parliament", "Ahsan Manzil", "Lalbagh Fort", "Sadarghat", "New Market", "Shahjalal Shrine", "Ramna Park", "National Museum"],
+    "medium": ["Saint Martin", "Sajek", "Kuakata", "Hatirjheel", "Jaflong", "Kaptai Lake", "Shat Gombuj Mosque", "Tea Garden", "Mainamati"],
+    "hard": ["Mahasthangarh", "Paharpur", "Bichanakandi", "Ratargul", "Tanguar Haor", "Nikli Haor", "Kantajew Temple"]
+  },
+  "bd_transport": {
+    "easy": ["Rickshaw", "Local Bus", "Launch", "Train", "Motorcycle", "School Bus", "Ambulance", "Truck", "Cycle", "Boat", "Metro Rail", "Easy Bike"],
+    "medium": ["CNG Auto-Rickshaw", "Van", "Pickup Van", "Ferry", "Horse Cart", "Ride-Sharing Bike", "Airport Shuttle", "Double-Decker Bus", "Tempo"],
+    "hard": ["Rickshaw Garage", "Engine Boat", "Trawler", "Goods Train", "Railway Crossing", "Bus Counter", "Human Hauler"]
+  },
+  "bd_culture": {
+    "easy": ["Pohela Boishakh", "Eid", "Durga Puja", "Victory Day", "Independence Day", "Language Martyrs' Day", "Book Fair", "Cricket Match", "Wedding Holud", "Kite Flying", "Mehendi", "Jatra"],
+    "medium": ["Boishakhi Mela", "Nabanna", "Village Fair", "Baul Song", "Rickshaw Art", "Shakrain", "Jamdani", "Nakshi Kantha", "Alpana"],
+    "hard": ["Poush Mela", "Gambhira", "Bhawaiya Song", "Jari Gaan", "Sari Gaan", "Pottery Fair", "Traditional Boat Race"]
+  },
+  "bd_home": {
+    "easy": ["Mosquito Net", "Plastic Chair", "Water Filter", "Rice Cooker", "Ceiling Fan", "Hand Fan", "Tube Well", "Lungi", "Gamcha", "Broom", "Bucket", "Umbrella"],
+    "medium": ["Pressure Cooker", "Water Jar", "Kerosene Lamp", "Paan Dan", "Tiffin Box", "Pillow", "Mattress", "Clothesline", "Hurricane Lantern"],
+    "hard": ["Kulo", "Dhenki", "Shital Pati", "Piri", "Earthen Water Pot", "Chatai", "Jute Rope"]
+  },
+  "school": {
+    "easy": ["School Bag", "Blackboard", "Chalk", "Pencil", "Eraser", "Lunchbox", "Water Bottle", "Homework", "Classroom", "Playground", "Football", "Ludo"],
+    "medium": ["Exam Hall", "Report Card", "School Bell", "Cricket Bat", "Badminton Racket", "Skipping Rope", "Marbles", "School Monitor", "Library"],
+    "hard": ["Geometry Box", "Globe", "School Debate", "Science Fair", "Annual Sports Day", "School Magazine", "Practical Exam"]
+  },
+  "market": {
+    "easy": ["Supermarket", "Clothing Store", "Fish Market", "Vegetable Market", "Bookshop", "Sweet Shop", "Bakery", "Restaurant", "Shopping Mall", "Fruit Seller", "Butcher Shop", "Pharmacy"],
+    "medium": ["Street Food Cart", "Cashier", "Shopping Basket", "Price Tag", "Bargaining", "Delivery Rider", "Mobile Recharge Shop", "Hardware Store", "Fitting Room"],
+    "hard": ["Wholesale Market", "Pawn Shop", "Auction", "Fish Auction", "Cold Storage", "Warehouse", "Shopping Receipt"]
+  },
+  "nature": {
+    "easy": ["Rain", "Thunderstorm", "Flood", "Cyclone", "Rainbow", "River", "Pond", "Sea Beach", "Forest", "Paddy Field", "Waterfall", "Mountain"],
+    "medium": ["Sunset", "Full Moon", "Fog", "Winter Morning", "Summer Heat", "Mango Tree", "Lotus", "Tea Garden", "Tidal Wave"],
+    "hard": ["Mangrove Forest", "Estuary", "Wetland", "Sandbar", "Dew", "Eclipse", "Landslide"]
+  },
+  "animals": {
+    "easy": ["Cat", "Dog", "Cow", "Goat", "Chicken", "Duck", "Crow", "Pigeon", "Fish", "Tiger", "Elephant", "Monkey"],
+    "medium": ["Snake", "Frog", "Butterfly", "Dolphin", "Penguin", "Lion", "Rabbit", "Horse", "Jackal"],
+    "hard": ["Kingfisher", "Heron", "Mongoose", "Monitor Lizard", "Porcupine", "Otter", "Woodpecker"]
+  },
+  "jobs": {
+    "easy": ["Teacher", "Doctor", "Nurse", "Police Officer", "Farmer", "Driver", "Shopkeeper", "Chef", "Singer", "Actor", "Tailor", "Barber"],
+    "medium": ["Firefighter", "Cricket Player", "Photographer", "Fisherman", "Delivery Rider", "Bus Conductor", "Pilot", "Construction Worker", "Street Performer"],
+    "hard": ["Blacksmith", "Potter", "Weaver", "Boatman", "Midwife", "Carpenter", "Goldsmith"]
+  },
+  "food_world": {
+    "easy": ["Pizza", "Burger", "French Fries", "Sandwich", "Noodles", "Pasta", "Ice Cream", "Popcorn", "Chocolate", "Cake", "Fried Chicken", "Hot Dog"],
+    "medium": ["Pancake", "Donut", "Soup", "Mango Juice", "Milkshake", "Coffee", "Sushi", "Tacos", "Cheesecake"],
+    "hard": ["Ramen", "Croissant", "Paella", "Dumpling", "Falafel", "Lasagna", "Kimchi"]
+  },
+  "objects": {
+    "easy": ["Mobile Phone", "Television", "Laptop", "Headphones", "Camera", "Clock", "Toothbrush", "Sunglasses", "Key", "Lock", "Wallet", "Water Bottle"],
+    "medium": ["Suitcase", "Flashlight", "Refrigerator", "Washing Machine", "Microwave", "Sewing Machine", "Comb", "Mirror", "Thermos Flask"],
+    "hard": ["Binoculars", "Compass", "Stapler", "Screwdriver", "Measuring Tape", "Doorbell", "Extension Cord"]
+  },
+  "world_places": {
+    "easy": ["Eiffel Tower", "Taj Mahal", "Great Wall of China", "Statue of Liberty", "Mount Everest", "Pyramids of Egypt", "Big Ben", "London", "New York", "Paris", "Mecca", "Singapore"],
+    "medium": ["Burj Khalifa", "Disneyland", "Niagara Falls", "Colosseum", "Dubai Airport", "Tokyo", "Kashmir", "Maldives", "Petra"],
+    "hard": ["Angkor Wat", "Stonehenge", "Mount Fuji", "Machu Picchu", "Great Barrier Reef", "Leaning Tower of Pisa", "Venice"]
+  },
+  "sports": {
+    "easy": ["Cricket", "Football", "Badminton", "Ludo", "Hide and Seek", "Dancing", "Swimming", "Cycling", "Running Race", "Skipping", "Kite Flying", "Fishing"],
+    "medium": ["Volleyball", "Basketball", "Kabaddi", "Chess", "Carrom", "Table Tennis", "Wrestling", "Video Game", "Hockey"],
+    "hard": ["Archery", "Gymnastics", "Fencing", "Polo", "Squash", "Rowing", "Rugby"]
+  },
+  "clothing": {
+    "easy": ["Shirt", "T-Shirt", "Pants", "Jeans", "Panjabi", "Saree", "Salwar Kameez", "Lungi", "Hijab", "Cap", "Shoes", "Sandals"],
+    "medium": ["Socks", "Belt", "Watch", "School Uniform", "Raincoat", "Jacket", "Scarf", "Wedding Dress", "Kurta"],
+    "hard": ["Waistcoat", "Petticoat", "Anklet", "Brooch", "Cufflinks", "Embroidery", "Loom"]
+  },
+  "events": {
+    "easy": ["Birthday Party", "Wedding", "Picnic", "School Assembly", "Job Interview", "Family Dinner", "Bus Journey", "Train Journey", "Shopping", "Exam Day", "Holiday", "Traffic Jam"],
+    "medium": ["Power Outage", "Rainy Afternoon", "Hospital Visit", "Football Match", "Housewarming", "Surprise Party", "Lost Luggage", "Queue", "Naming Ceremony"],
+    "hard": ["Household Milad", "Farewell Party", "Harvest Festival", "Blood Donation Camp", "Charity Auction", "Cultural Programme", "Village Arbitration"]
+  }
+}
