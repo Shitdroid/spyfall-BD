@@ -28,6 +28,13 @@ A higher setting never removes an easier word.
 Set spies to 2 or 3 at setup (max is players ÷ 3). Spies see each other's names on their private card.
 The group must name every spy in the accusation. One wrong name and the spies win.
 
+### House rules (optional toggles at setup)
+
+- **No spy guess**: if the group names all spies, the group wins at once; the spy gets no final guess.
+- **Lone wolves**: spies never see their teammates' names.
+- **No word repeats**: a word is not used again until the pool runs out.
+- **Unlimited hints**: remove the cap on hint rounds.
+
 ### Spy help modes
 
 - **None (classic)**: the spy sees a spy card and nothing else.
