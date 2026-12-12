@@ -46,12 +46,17 @@ fun SetupScreen(
     customWords: List<Word>,
     poolSize: Int,
     error: String?,
+    canResume: Boolean,
+    wordListMessage: String?,
     onNameChange: (Int, String) -> Unit,
     onAddPlayer: () -> Unit,
     onRemovePlayer: (Int) -> Unit,
     onSettings: (Settings) -> Unit,
     onAddCustomWord: (String, String, Difficulty, String) -> Unit,
     onDeleteCustomWord: (String) -> Unit,
+    onImportWords: () -> Unit,
+    onExportWords: () -> Unit,
+    onResume: () -> Unit,
     onStart: () -> Unit,
 ) {
     var showCategories by remember { mutableStateOf(false) }
@@ -90,6 +95,24 @@ fun SetupScreen(
             )
         },
     ) {
+        if (canResume) {
+            Panel(
+                color = PanelHigh,
+                contentPadding = 16,
+            ) {
+                SettingTitle("Round in progress", "You left a round before it finished.")
+                Spacer(Modifier.height(10.dp))
+                PrimaryButton("Resume round", onClick = onResume)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Or start a new game below.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+
         Panel(contentPadding = 16) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -323,8 +346,33 @@ fun SetupScreen(
             }
 
             if (showCustom) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SmallButton("Import list", onClick = onImportWords)
+                    if (customWords.isNotEmpty()) {
+                        SmallButton("Export list", onClick = onExportWords)
+                    }
+                }
                 Text(
-                    "Type one or both languages. A missing side is filled from the other.",
+                    "Import a text file with one word per line: English, Bangla, difficulty, category. " +
+                        "Tab or comma separated. A header row is fine.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (wordListMessage != null) {
+                    Text(
+                        wordListMessage,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Mint,
+                    )
+                }
+
+                Divider()
+
+                Text(
+                    "Add one word. Type one or both languages. A missing side is filled from the other.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

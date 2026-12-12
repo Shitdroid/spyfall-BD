@@ -1,14 +1,18 @@
 package bd.spyfall
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -19,6 +23,7 @@ import bd.spyfall.game.Difficulty
 import bd.spyfall.game.Engine
 import bd.spyfall.game.Persist
 import bd.spyfall.game.Phase
+import bd.spyfall.game.RestoredGame
 import bd.spyfall.game.Round
 import bd.spyfall.game.RoundSave
 import bd.spyfall.game.Settings
@@ -37,6 +42,7 @@ import bd.spyfall.ui.ResultScreen
 import bd.spyfall.ui.SetupScreen
 import bd.spyfall.ui.SpyfallTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.security.SecureRandom
 import kotlin.random.Random
@@ -77,19 +83,24 @@ private fun Root() {
 private fun Game(base: WordBank) {
     val context = LocalContext.current
     val store = remember { Store(context) }
+    val scope = rememberCoroutineScope()
 
     var customWords by remember { mutableStateOf(store.customWords(base)) }
     val bank = remember(base, customWords) { WordBank(base.categories, base.words + customWords) }
 
-    val restored = remember { store.savedRound()?.let { RoundSave.decode(it)?.restore(bank) } }
+    // The app always opens on setup. A round left behind waits for a tap on "Resume round".
+    var resumable by remember {
+        mutableStateOf(store.savedRound()?.let { RoundSave.decode(it)?.restore(bank) })
+    }
     var names by remember { mutableStateOf(store.names()) }
     var settings by remember { mutableStateOf(store.settings(bank)) }
-    var phase by remember { mutableStateOf(restored?.phase ?: Phase.SETUP) }
-    var round by remember { mutableStateOf(restored?.round) }
-    var revealIndex by remember { mutableStateOf(restored?.revealIndex ?: 0) }
+    var phase by remember { mutableStateOf(Phase.SETUP) }
+    var round by remember { mutableStateOf<Round?>(null) }
+    var revealIndex by remember { mutableStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
-    var usedWordIds by remember { mutableStateOf(restored?.usedWordIds ?: emptySet<String>()) }
+    var usedWordIds by remember { mutableStateOf(emptySet<String>()) }
     var error by remember { mutableStateOf<String?>(null) }
+    var wordListMessage by remember { mutableStateOf<String?>(null) }
 
     val random: Random = remember { SecureRandom().asKotlinRandom() }
     val poolSize = remember(settings, bank) { bank.pool(settings.difficulty, settings.categoryIds).size }
@@ -99,9 +110,7 @@ private fun Game(base: WordBank) {
     LaunchedEffect(settings) { store.saveSettings(settings) }
     LaunchedEffect(phase, round, revealIndex, usedWordIds) {
         val current = round
-        if (current == null || phase == Phase.SETUP) {
-            store.clearRound()
-        } else {
+        if (current != null && phase != Phase.SETUP) {
             store.saveRound(RoundSave.from(current, phase, revealIndex, usedWordIds).encode())
         }
     }
@@ -124,11 +133,38 @@ private fun Game(base: WordBank) {
             return
         }
         error = null
+        resumable = null
         round = built
         usedWordIds = usedWordIds + built.word.id
         revealIndex = 0
         revealed = false
         phase = Phase.REVEAL
+    }
+
+    /** Back to setup and drop the saved round, so the resume button goes away too. */
+    fun leaveRound() {
+        round = null
+        resumable = null
+        revealIndex = 0
+        revealed = false
+        phase = Phase.SETUP
+        store.clearRound()
+    }
+
+    fun resumeRound() {
+        val saved: RestoredGame = resumable ?: return
+        round = saved.round
+        phase = saved.phase
+        revealIndex = saved.revealIndex
+        usedWordIds = saved.usedWordIds
+        revealed = false
+        resumable = null
+        error = null
+    }
+
+    fun saveWords(words: List<Word>) {
+        customWords = words
+        store.saveCustomWords(words)
     }
 
     fun addCustomWord(en: String, bn: String, difficulty: Difficulty, categoryId: String) {
@@ -144,9 +180,7 @@ private fun Game(base: WordBank) {
             categories = listOf(categoryId),
             custom = true,
         )
-        val next = customWords + word
-        customWords = next
-        store.saveCustomWords(next)
+        saveWords(customWords + word)
         // A new word should be playable at once, so turn its category on.
         if (categoryId !in settings.categoryIds) {
             settings = settings.copy(categoryIds = settings.categoryIds + categoryId)
@@ -154,9 +188,82 @@ private fun Game(base: WordBank) {
     }
 
     fun deleteCustomWord(id: String) {
-        val next = customWords.filter { it.id != id }
-        customWords = next
-        store.saveCustomWords(next)
+        saveWords(customWords.filter { it.id != id })
+    }
+
+    fun importWordList(text: String) {
+        val parsed = Persist.decodeWordList(text, bank.categories)
+        if (parsed.isEmpty()) {
+            wordListMessage = "No words found in that file. Check the four columns."
+            return
+        }
+        val stamp = System.currentTimeMillis()
+        val seen = customWords.map { it.listKey() }.toMutableSet()
+        val added = mutableListOf<Word>()
+        var duplicates = 0
+        parsed.forEachIndexed { index, item ->
+            val word = Word(
+                id = "custom_${stamp}_$index",
+                en = item.en,
+                bn = item.bn,
+                difficulty = item.difficulty,
+                categories = listOf(item.categoryId),
+                custom = true,
+            )
+            if (!seen.add(word.listKey())) {
+                duplicates++
+            } else {
+                added += word
+            }
+        }
+        if (added.isEmpty()) {
+            wordListMessage = "All $duplicates words are already in your list."
+            return
+        }
+        saveWords(customWords + added)
+        val usedCategories = added.flatMap { it.categories }.toSet()
+        if (!settings.categoryIds.containsAll(usedCategories)) {
+            settings = settings.copy(categoryIds = settings.categoryIds + usedCategories)
+        }
+        wordListMessage = buildString {
+            append("Added ${added.size} words.")
+            if (duplicates > 0) append(" Skipped $duplicates already in the list.")
+        }
+    }
+
+    fun readAndImport(uri: Uri) {
+        scope.launch {
+            val text = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                }.getOrNull()
+            }
+            if (text == null) {
+                wordListMessage = "Could not read that file."
+            } else {
+                importWordList(text)
+            }
+        }
+    }
+
+    fun exportWordList(uri: Uri) {
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(Persist.encodeWordList(customWords).toByteArray())
+                    } != null
+                }.getOrDefault(false)
+            }
+            wordListMessage = if (ok) "Exported ${customWords.size} words." else "Could not write that file."
+        }
+    }
+
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) readAndImport(uri)
+    }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) exportWordList(uri)
     }
 
     val current = round
@@ -169,6 +276,8 @@ private fun Game(base: WordBank) {
             customWords = customWords,
             poolSize = poolSize,
             error = error,
+            canResume = resumable != null,
+            wordListMessage = wordListMessage,
             onNameChange = { index, value ->
                 names = names.toMutableList().also { it[index] = value }
             },
@@ -187,6 +296,9 @@ private fun Game(base: WordBank) {
                 addCustomWord(en, bn, difficulty, categoryId)
             },
             onDeleteCustomWord = { id -> deleteCustomWord(id) },
+            onImportWords = { importLauncher.launch(arrayOf("*/*")) },
+            onExportWords = { exportLauncher.launch("spyfall-words.txt") },
+            onResume = { resumeRound() },
             onStart = { startRound() },
         )
 
@@ -228,10 +340,7 @@ private fun Game(base: WordBank) {
                         revealIndex = playerIndex + 1
                     }
                 },
-                onAbort = {
-                    round = null
-                    phase = Phase.SETUP
-                },
+                onAbort = { leaveRound() },
             )
         }
 
@@ -239,10 +348,7 @@ private fun Game(base: WordBank) {
             order = current.clueOrder.map { Engine.playerLabel(names, it) },
             hintRound = current.hintRound,
             onStart = { phase = Phase.CLUES },
-            onAbort = {
-                round = null
-                phase = Phase.SETUP
-            },
+            onAbort = { leaveRound() },
         )
 
         phase == Phase.CLUES -> {
@@ -260,10 +366,7 @@ private fun Game(base: WordBank) {
                     }
                     phase = if (next >= current.clueOrder.size) Phase.DISCUSSION else Phase.CLUES
                 },
-                onAbort = {
-                    round = null
-                    phase = Phase.SETUP
-                },
+                onAbort = { leaveRound() },
             )
         }
 
@@ -281,10 +384,7 @@ private fun Game(base: WordBank) {
                 phase = Phase.CLUE_ORDER
             },
             onAccuse = { phase = Phase.ACCUSATION },
-            onAbort = {
-                round = null
-                phase = Phase.SETUP
-            },
+            onAbort = { leaveRound() },
         )
 
         phase == Phase.ACCUSATION -> AccusationScreen(
@@ -327,12 +427,12 @@ private fun Game(base: WordBank) {
             language = settings.language,
             onReplay = { startRound() },
             onNewSetup = {
-                round = null
                 usedWordIds = emptySet()
-                revealIndex = 0
-                revealed = false
-                phase = Phase.SETUP
+                leaveRound()
             },
         )
     }
 }
+
+private fun Word.listKey(): String =
+    "${en.lowercase().trim()}|${bn.trim()}|${categories.firstOrNull() ?: ""}"

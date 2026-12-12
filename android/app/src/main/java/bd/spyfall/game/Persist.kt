@@ -57,6 +57,65 @@ object Persist {
                 custom = true,
             )
         }
+
+    // ---- Word list files for import and export ----
+
+    /** One row of an imported list, before the app gives it an id. */
+    data class ImportedWord(
+        val en: String,
+        val bn: String,
+        val difficulty: Difficulty,
+        val categoryId: String,
+    )
+
+    const val WORD_LIST_HEADER = "en\tbn\tdifficulty\tcategory"
+
+    /** Tab separated so a spreadsheet can open it: en, bn, difficulty, category. */
+    fun encodeWordList(words: List<Word>): String {
+        val rows = words.map { word ->
+            listOf(
+                sanitize(word.en),
+                sanitize(word.bn),
+                word.difficulty.name.lowercase(),
+                word.categories.firstOrNull() ?: "",
+            ).joinToString(FIELD_SEP)
+        }
+        return (listOf(WORD_LIST_HEADER) + rows).joinToString("\n") + "\n"
+    }
+
+    /**
+     * Reads a list of words from a text file. Tab or comma separated, header optional.
+     * A line is dropped when it has no word, or when its category is not in [categories].
+     * The category may be the id, the English name or the Bangla name.
+     */
+    fun decodeWordList(text: String?, categories: List<Category>): List<ImportedWord> {
+        val byId = categories.associateBy { it.id }
+        return (text ?: "").split("\n").mapNotNull { raw ->
+            val line = raw.trim().removePrefix("\uFEFF").trim()
+            if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
+            val cells = (if (FIELD_SEP in line) line.split(FIELD_SEP) else line.split(","))
+                .map { it.trim() }
+            if (cells.size < 2) return@mapNotNull null
+            if (cells[0].equals("en", true) && cells[1].equals("bn", true)) return@mapNotNull null
+            val en = sanitize(cells[0])
+            val bn = sanitize(cells[1])
+            if (en.isEmpty() && bn.isEmpty()) return@mapNotNull null
+            val categoryText = cells.getOrNull(3)?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val category = byId[categoryText]
+                ?: categories.firstOrNull { it.id.equals(categoryText, true) }
+                ?: categories.firstOrNull { it.en.equals(categoryText, true) || it.bn == categoryText }
+                ?: return@mapNotNull null
+            val level = cells.getOrNull(2)?.let { name ->
+                Difficulty.entries.firstOrNull { it.name.equals(name, true) }
+            } ?: Difficulty.MEDIUM
+            ImportedWord(
+                en = en.ifEmpty { bn },
+                bn = bn.ifEmpty { en },
+                difficulty = level,
+                categoryId = category.id,
+            )
+        }
+    }
 }
 
 /** A round that was on screen when the app closed. */

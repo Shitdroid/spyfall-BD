@@ -110,6 +110,56 @@ class PersistTest {
     }
 
     @Test
+    fun wordListExportCanBeImportedAgain() {
+        val words = listOf(
+            Word("custom_1", "Hilsha curry", "ইলিশের ঝোল", Difficulty.HARD, listOf("food"), custom = true),
+            Word("custom_2", "Beach town", "বিচ টাউন", Difficulty.EASY, listOf("places"), custom = true),
+        )
+        val text = Persist.encodeWordList(words)
+        assertTrue(text.startsWith(Persist.WORD_LIST_HEADER))
+
+        val got = Persist.decodeWordList(text, bank().categories)
+        assertEquals(2, got.size)
+        assertEquals("Hilsha curry", got[0].en)
+        assertEquals("ইলিশের ঝোল", got[0].bn)
+        assertEquals(Difficulty.HARD, got[0].difficulty)
+        assertEquals("food", got[0].categoryId)
+        assertEquals("places", got[1].categoryId)
+    }
+
+    @Test
+    fun wordListImportIsForgiving() {
+        val text = listOf(
+            "\uFEFFen\tbn\tdifficulty\tcategory",
+            "",
+            "# my list",
+            "Hilsha curry\tইলিশের ঝোল\thard\tfood",
+            "Beach town\t\tEasy\tPlaces",
+            "Rickshaw,,easy,food",
+            "ঠিক আছে,,medium,খাবার",
+            "No category\t\tmedium",
+            "Unknown\t\tmedium\tspace",
+            "SingleField",
+        ).joinToString("\n")
+
+        val got = Persist.decodeWordList(text, bank().categories)
+        assertEquals(4, got.size)
+        assertEquals("Hilsha curry", got[0].en)
+        assertEquals("ইলিশের ঝোল", got[0].bn)
+        // English label used for the category, empty Bangla copied from English.
+        assertEquals("places", got[1].categoryId)
+        assertEquals("Beach town", got[1].bn)
+        assertEquals(Difficulty.EASY, got[1].difficulty)
+        assertEquals("Rickshaw", got[2].en)
+        assertEquals("Rickshaw", got[2].bn)
+        // Missing difficulty falls back to medium; Bangla category name is accepted.
+        assertEquals(Difficulty.MEDIUM, got[3].difficulty)
+        assertEquals("food", got[3].categoryId)
+        assertEquals("ঠিক আছে", got[3].en)
+        assertTrue(Persist.decodeWordList(null, bank().categories).isEmpty())
+    }
+
+    @Test
     fun customWordsWithUnknownCategoryAreDropped() {
         val words = listOf(
             Word("custom_1", "Ok", "ঠিক", Difficulty.MEDIUM, listOf("food"), custom = true),

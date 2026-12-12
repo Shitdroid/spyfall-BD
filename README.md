@@ -40,11 +40,13 @@ The group must name every spy in the accusation. One wrong name and the spies wi
 The app keeps these in local storage (SharedPreferences, no internet, no account):
 
 - **Player names and all settings** from the last game.
-- **The round in progress.** If Android closes the app, the round comes back at the same step,
-  with the same word, spies and clue turn. A saved round is dropped if its word was removed.
+- **The round in progress.** If Android closes the app, the round is kept.
+  The app always opens on setup; when a saved round exists, a **Resume round**
+  button at the top of setup continues it at the same step, with the same word,
+  spies and clue turn. A saved round is dropped if its word was removed.
 - **Your own words** (see below).
 
-"Quit round" and "New setup" clear the saved round. Names and settings stay.
+"Quit round", "New setup" and starting a new game clear the saved round. Names and settings stay.
 
 ### Your own words
 
@@ -52,6 +54,19 @@ Setup → **My words** → **Add**. Type the word in English, in Bangla, or both
 (a missing side is copied from the other). Pick a difficulty and a category, then tap
 **Add this word**. The word is saved at once and its category is turned on.
 Add words are marked `custom` in the app and are deleted with the ✕ next to them.
+
+### Import and export word lists
+
+Setup → **My words** → **Edit**, then:
+
+- **Import list** opens the phone's file picker and reads a text file. One word per line:
+  `English, Bangla, difficulty, category`. Tab or comma separated, a header row is fine,
+  blank lines and `#` lines are ignored. Difficulty is `easy`, `medium` or `hard`
+  (default medium). The category can be the id (`bd_food`), the English name or the Bangla name.
+  A line without a valid category is skipped. Words already in your list are not added twice.
+  The categories of the new words are turned on.
+- **Export list** writes your words in the same format, so you can edit them in a
+  spreadsheet and import them again on another phone.
 
 ### Spy help modes
 
