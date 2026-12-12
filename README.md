@@ -35,6 +35,24 @@ The group must name every spy in the accusation. One wrong name and the spies wi
 - **No word repeats**: a word is not used again until the pool runs out.
 - **Unlimited hints**: remove the cap on hint rounds.
 
+### Saved on the phone
+
+The app keeps these in local storage (SharedPreferences, no internet, no account):
+
+- **Player names and all settings** from the last game.
+- **The round in progress.** If Android closes the app, the round comes back at the same step,
+  with the same word, spies and clue turn. A saved round is dropped if its word was removed.
+- **Your own words** (see below).
+
+"Quit round" and "New setup" clear the saved round. Names and settings stay.
+
+### Your own words
+
+Setup → **My words** → **Add**. Type the word in English, in Bangla, or both
+(a missing side is copied from the other). Pick a difficulty and a category, then tap
+**Add this word**. The word is saved at once and its category is turned on.
+Add words are marked `custom` in the app and are deleted with the ✕ next to them.
+
 ### Spy help modes
 
 - **None (classic)**: the spy sees a spy card and nothing else.
@@ -90,6 +108,5 @@ and uploads them as workflow artifacts (`spyfall-debug-apk`, `spyfall-release-ap
 ## Not included yet
 
 - Images for words (see the image feasibility note in the plan: only a small curated set is practical)
-- Custom word packs
-- Round history and saved players between app launches
+- Round history (past rounds are not kept)
 - Timers

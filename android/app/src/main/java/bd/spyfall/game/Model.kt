@@ -43,6 +43,8 @@ data class Word(
     val bn: String,
     val difficulty: Difficulty,
     val categories: List<String>,
+    /** True for words the host added on this phone. */
+    val custom: Boolean = false,
 ) {
     fun label(language: Language): String = if (language == Language.BN) bn else en
 }

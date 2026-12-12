@@ -14,12 +14,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import bd.spyfall.data.Store
+import bd.spyfall.game.Difficulty
 import bd.spyfall.game.Engine
+import bd.spyfall.game.Persist
 import bd.spyfall.game.Phase
 import bd.spyfall.game.Round
+import bd.spyfall.game.RoundSave
 import bd.spyfall.game.Settings
 import bd.spyfall.game.SpyInfo
 import bd.spyfall.game.Winner
+import bd.spyfall.game.Word
 import bd.spyfall.game.WordBank
 import bd.spyfall.ui.AccusationScreen
 import bd.spyfall.ui.ClueOrderScreen
@@ -69,21 +74,37 @@ private fun Root() {
 }
 
 @Composable
-private fun Game(bank: WordBank) {
-    var names by remember { mutableStateOf(listOf("Player 1", "Player 2", "Player 3", "Player 4")) }
-    var settings by remember {
-        mutableStateOf(Settings(categoryIds = bank.categories.map { it.id }.toSet()))
-    }
-    var phase by remember { mutableStateOf(Phase.SETUP) }
-    var round by remember { mutableStateOf<Round?>(null) }
-    var revealIndex by remember { mutableStateOf(0) }
+private fun Game(base: WordBank) {
+    val context = LocalContext.current
+    val store = remember { Store(context) }
+
+    var customWords by remember { mutableStateOf(store.customWords(base)) }
+    val bank = remember(base, customWords) { WordBank(base.categories, base.words + customWords) }
+
+    val restored = remember { store.savedRound()?.let { RoundSave.decode(it)?.restore(bank) } }
+    var names by remember { mutableStateOf(store.names()) }
+    var settings by remember { mutableStateOf(store.settings(bank)) }
+    var phase by remember { mutableStateOf(restored?.phase ?: Phase.SETUP) }
+    var round by remember { mutableStateOf(restored?.round) }
+    var revealIndex by remember { mutableStateOf(restored?.revealIndex ?: 0) }
     var revealed by remember { mutableStateOf(false) }
-    var lastWordId by remember { mutableStateOf<String?>(null) }
-    var usedWordIds by remember { mutableStateOf(setOf<String>()) }
+    var usedWordIds by remember { mutableStateOf(restored?.usedWordIds ?: emptySet<String>()) }
     var error by remember { mutableStateOf<String?>(null) }
 
     val random: Random = remember { SecureRandom().asKotlinRandom() }
     val poolSize = remember(settings, bank) { bank.pool(settings.difficulty, settings.categoryIds).size }
+
+    // Keep the phone up to date: names, settings and the round in progress.
+    LaunchedEffect(names) { store.saveNames(names) }
+    LaunchedEffect(settings) { store.saveSettings(settings) }
+    LaunchedEffect(phase, round, revealIndex, usedWordIds) {
+        val current = round
+        if (current == null || phase == Phase.SETUP) {
+            store.clearRound()
+        } else {
+            store.saveRound(RoundSave.from(current, phase, revealIndex, usedWordIds).encode())
+        }
+    }
 
     // Hide the private card when the app leaves the foreground.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -104,11 +125,38 @@ private fun Game(bank: WordBank) {
         }
         error = null
         round = built
-        lastWordId = built.word.id
         usedWordIds = usedWordIds + built.word.id
         revealIndex = 0
         revealed = false
         phase = Phase.REVEAL
+    }
+
+    fun addCustomWord(en: String, bn: String, difficulty: Difficulty, categoryId: String) {
+        if (categoryId !in bank.categoryById) return
+        val cleanEn = Persist.sanitize(en)
+        val cleanBn = Persist.sanitize(bn)
+        if (cleanEn.isEmpty() && cleanBn.isEmpty()) return
+        val word = Word(
+            id = "custom_${System.currentTimeMillis()}",
+            en = cleanEn.ifEmpty { cleanBn },
+            bn = cleanBn.ifEmpty { cleanEn },
+            difficulty = difficulty,
+            categories = listOf(categoryId),
+            custom = true,
+        )
+        val next = customWords + word
+        customWords = next
+        store.saveCustomWords(next)
+        // A new word should be playable at once, so turn its category on.
+        if (categoryId !in settings.categoryIds) {
+            settings = settings.copy(categoryIds = settings.categoryIds + categoryId)
+        }
+    }
+
+    fun deleteCustomWord(id: String) {
+        val next = customWords.filter { it.id != id }
+        customWords = next
+        store.saveCustomWords(next)
     }
 
     val current = round
@@ -118,22 +166,27 @@ private fun Game(bank: WordBank) {
             names = names,
             settings = settings,
             categories = bank.categories,
+            customWords = customWords,
             poolSize = poolSize,
             error = error,
             onNameChange = { index, value ->
                 names = names.toMutableList().also { it[index] = value }
             },
             onAddPlayer = {
-                if (names.size < 20) names = names + "Player ${names.size + 1}"
+                if (names.size < Store.MAX_PLAYERS) names = names + "Player ${names.size + 1}"
             },
             onRemovePlayer = { index ->
-                if (names.size > 3) {
+                if (names.size > Store.MIN_PLAYERS) {
                     names = names.toMutableList().also { it.removeAt(index) }
                     val maxSpies = Engine.maxSpies(names.size)
                     if (settings.spyCount > maxSpies) settings = settings.copy(spyCount = maxSpies)
                 }
             },
             onSettings = { settings = it },
+            onAddCustomWord = { en, bn, difficulty, categoryId ->
+                addCustomWord(en, bn, difficulty, categoryId)
+            },
+            onDeleteCustomWord = { id -> deleteCustomWord(id) },
             onStart = { startRound() },
         )
 
