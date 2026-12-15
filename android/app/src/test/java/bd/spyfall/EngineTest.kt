@@ -126,6 +126,60 @@ class EngineTest {
     }
 
     @Test
+    fun wordIsShownUnderACategoryTheGroupKeptOn() {
+        val categories = listOf(
+            Category("food", "Food", "খাবার"),
+            Category("places", "Places", "জায়গা"),
+        )
+        val words = (1..12).map { i ->
+            Word("w$i", "Word $i", "শব্দ $i", Difficulty.EASY, listOf("food", "places"))
+        }
+        val twoCategories = WordBank(categories, words)
+        repeat(20) { seed ->
+            val round = Engine.buildRound(
+                twoCategories,
+                4,
+                Settings(categoryIds = setOf("places")),
+                emptySet(),
+                Random(seed),
+            )!!
+            assertEquals("places", round.category.id)
+        }
+    }
+
+    @Test
+    fun decoyWordKeepsTheSameDifficulty() {
+        repeat(20) { seed ->
+            val round = Engine.buildRound(
+                bank(),
+                6,
+                settings.copy(spyInfo = SpyInfo.DECOY),
+                emptySet(),
+                Random(seed),
+            )!!
+            assertTrue(round.decoys.values.all { it.difficulty == round.word.difficulty })
+        }
+    }
+
+    @Test
+    fun decoyIsNeverAWordTheHostAdded() {
+        val own = (1..10).map { i ->
+            Word("custom_$i", "Own $i", "নিজের $i", Difficulty.EASY, listOf("food"), custom = true)
+        }
+        val mixed = WordBank(bank().categories, bank().words + own)
+        repeat(20) { seed ->
+            val round = Engine.buildRound(
+                mixed,
+                6,
+                settings.copy(spyInfo = SpyInfo.DECOY),
+                emptySet(),
+                Random(seed),
+            )!!
+            assertTrue(round.decoys.values.none { it.custom })
+        }
+    }
+
+    @Test
     fun hintOrderKeepsEveryPlayerOnce() {
         repeat(25) {
             val order = Engine.hintOrder(7, Random(it))

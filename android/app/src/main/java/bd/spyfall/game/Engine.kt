@@ -21,14 +21,22 @@ object Engine {
         val available = if (avoidWordIds.isEmpty()) pool else pool.filter { it.id !in avoidWordIds }
         val candidates = if (available.isNotEmpty()) available else pool
         val word = candidates[random.nextInt(candidates.size)]
-        val category = bank.categoryById[word.categories.first()]
-            ?: bank.categoryById.getValue(word.categories.first())
+        // Use a category the group kept on, not just the word's first category.
+        val categoryId = word.categories.firstOrNull { it in settings.categoryIds }
+            ?: word.categories.firstOrNull()
+            ?: return null
+        val category = bank.categoryById[categoryId] ?: return null
 
         val spyCount = settings.spyCount.coerceIn(1, maxSpies(playerCount))
         val spyIndices = (0 until playerCount).shuffled(random).take(spyCount).sorted()
 
         val decoys = if (settings.spyInfo == SpyInfo.DECOY) {
-            val options = bank.wordsIn(category.id).filter { it.id != word.id }
+            // A fake word must look like a real one: same tier, and never a host word.
+            val others = bank.wordsIn(category.id).filter { it.id != word.id }
+            val options = others
+                .filter { it.difficulty == word.difficulty && !it.custom }
+                .ifEmpty { others.filterNot { it.custom } }
+                .ifEmpty { others }
             if (options.isEmpty()) emptyMap()
             else spyIndices.associateWith { options[random.nextInt(options.size)] }
         } else {

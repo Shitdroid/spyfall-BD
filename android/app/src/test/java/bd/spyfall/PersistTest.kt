@@ -45,11 +45,13 @@ class PersistTest {
         Random(21),
     )!!
 
+    private val names = listOf("Rafi", "Mim", "Tanvir", "Nusrat", "Sabbir")
+
     @Test
     fun savedRoundComesBackWithTheSameState() {
         val original = round()
         val played = original.copy(clueTurn = 3, hintRound = 1)
-        val text = RoundSave.from(played, Phase.CLUES, 2, setOf("w1", "w2")).encode()
+        val text = RoundSave.from(played, Phase.CLUES, 2, setOf("w1", "w2"), names).encode()
 
         val restored = RoundSave.decode(text)?.restore(bank())
         assertNotNull(restored)
@@ -57,6 +59,7 @@ class PersistTest {
         assertEquals(Phase.CLUES, restored.phase)
         assertEquals(2, restored.revealIndex)
         assertEquals(setOf("w1", "w2"), restored.usedWordIds)
+        assertEquals(names, restored.names)
         assertEquals(played.word.id, got.word.id)
         assertEquals(played.category.id, got.category.id)
         assertEquals(played.spyIndices, got.spyIndices)
@@ -74,6 +77,7 @@ class PersistTest {
             Phase.RESULT,
             0,
             emptySet(),
+            names,
         ).encode()
         val got = RoundSave.decode(text)!!.restore(bank())!!.round
         assertEquals(played.spyIndices, got.accused)
@@ -86,9 +90,34 @@ class PersistTest {
         assertNull(RoundSave.decode(""))
         assertNull(RoundSave.decode("phase=CLUES"))
         // Word was removed from the bank since the save.
-        val text = RoundSave.from(round(), Phase.CLUES, 0, emptySet()).encode()
+        val text = RoundSave.from(round(), Phase.CLUES, 0, emptySet(), names).encode()
         val empty = WordBank(bank().categories, emptyList())
         assertNull(RoundSave.decode(text)?.restore(empty))
+    }
+
+    @Test
+    fun saveFromAnOlderBuildIsDropped() {
+        val text = RoundSave.from(round(), Phase.CLUES, 0, emptySet(), names).encode()
+        assertNull(RoundSave.decode(text.replace("v=${RoundSave.VERSION}", "v=1")))
+    }
+
+    @Test
+    fun seatsOutsideTheSavedNamesAreRefused() {
+        val text = RoundSave.from(round(), Phase.CLUES, 0, emptySet(), names).encode()
+        val broken = text.lines().joinToString("\n") { line ->
+            if (line.startsWith("spies=")) "spies=9" else line
+        }
+        assertNull(RoundSave.decode(broken)?.restore(bank()))
+    }
+
+    @Test
+    fun restoreBringsBackItsOwnPlayers() {
+        // The setup screen may hold other names by now; the round keeps its own seats.
+        val other = listOf("Apu", "Bela", "Chotu", "Dipa", "Emu")
+        val text = RoundSave.from(round(), Phase.CLUES, 0, emptySet(), other).encode()
+        val restored = RoundSave.decode(text)?.restore(bank())
+        assertNotNull(restored)
+        assertEquals(other, restored!!.names)
     }
 
     @Test

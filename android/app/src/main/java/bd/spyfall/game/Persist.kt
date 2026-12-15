@@ -25,6 +25,15 @@ object Persist {
     fun sanitize(text: String): String =
         text.replace('\n', ' ').replace('\r', ' ').replace(FIELD_SEP, " ").replace(UNIT_SEP, " ").trim()
 
+    // ---- Player names ----
+
+    fun encodeNames(names: List<String>): String =
+        names.joinToString(UNIT_SEP.toString()) { sanitize(it) }
+
+    fun decodeNames(text: String?): List<String> =
+        if (text.isNullOrEmpty()) emptyList()
+        else text.split(UNIT_SEP).map { it.trim() }
+
     // ---- Custom words ----
 
     fun encodeCustomWords(words: List<Word>): String = words.joinToString("\n") { word ->
@@ -124,12 +133,15 @@ data class RestoredGame(
     val phase: Phase,
     val revealIndex: Int,
     val usedWordIds: Set<String>,
+    /** The seats the round was dealt to. A resume is refused when these changed. */
+    val names: List<String>,
 )
 
 /** Flat copy of [Round] that can survive the app process dying. */
 data class RoundSave(
     val phase: Phase,
     val revealIndex: Int,
+    val names: List<String>,
     val usedWordIds: List<String>,
     val wordId: String,
     val categoryId: String,
@@ -145,9 +157,10 @@ data class RoundSave(
     val winner: Winner?,
 ) {
     fun encode(): String = listOf(
-        "v=1",
+        "v=$VERSION",
         "phase=${phase.name}",
         "reveal=$revealIndex",
+        "names=${Persist.encodeNames(names)}",
         "used=${Persist.encodeIds(usedWordIds)}",
         "word=$wordId",
         "category=$categoryId",
@@ -163,8 +176,9 @@ data class RoundSave(
         "winner=${winner?.name ?: ""}",
     ).joinToString("\n")
 
-    /** Rebuilds the game. Null when a saved word is no longer in the bank. */
+    /** Rebuilds the game. Null when the save is stale, or a saved word left the bank. */
     fun restore(bank: WordBank): RestoredGame? {
+        if (!seatsAreSane()) return null
         val word = bank.words.firstOrNull { it.id == wordId } ?: return null
         val category = bank.categoryById[categoryId] ?: return null
         val byId = bank.words.associateBy { it.id }
@@ -182,14 +196,41 @@ data class RoundSave(
             guess = guess,
             winner = winner,
         )
-        return RestoredGame(round, phase, revealIndex, usedWordIds.toSet())
+        return RestoredGame(round, phase, revealIndex, usedWordIds.toSet(), names)
+    }
+
+    /**
+     * Checks every player number against the saved name list, so a resume can never
+     * point at a seat that does not exist.
+     */
+    private fun seatsAreSane(): Boolean {
+        val count = names.size
+        if (count < 3) return false
+        if (revealIndex !in 0 until count) return false
+        if (spyIndices.isEmpty() || spyIndices.distinct().size != spyIndices.size) return false
+        if (spyIndices.any { it !in 0 until count }) return false
+        if (clueOrder.size != count || clueOrder.toSet() != (0 until count).toSet()) return false
+        if (clueTurn !in 0..count) return false
+        if (accused.any { it !in 0 until count }) return false
+        if (decoyWordIds.keys.any { it !in 0 until count }) return false
+        return hintRound >= 0
     }
 
     companion object {
-        fun from(round: Round, phase: Phase, revealIndex: Int, usedWordIds: Set<String>): RoundSave =
+        /** Bumped when the saved fields change. A save from another version is dropped. */
+        const val VERSION = 2
+
+        fun from(
+            round: Round,
+            phase: Phase,
+            revealIndex: Int,
+            usedWordIds: Set<String>,
+            names: List<String>,
+        ): RoundSave =
             RoundSave(
                 phase = phase,
                 revealIndex = revealIndex,
+                names = names,
                 usedWordIds = usedWordIds.toList(),
                 wordId = round.word.id,
                 categoryId = round.category.id,
@@ -212,6 +253,8 @@ data class RoundSave(
                 if (at <= 0) null else line.substring(0, at) to line.substring(at + 1)
             }.toMap()
 
+            // An old save is dropped, not guessed at: the fields may have moved.
+            if (fields["v"]?.toIntOrNull() != VERSION) return null
             val phase = Phase.entries.firstOrNull { it.name == fields["phase"] } ?: return null
             val wordId = fields["word"]?.takeIf { it.isNotBlank() } ?: return null
             val categoryId = fields["category"]?.takeIf { it.isNotBlank() } ?: return null
@@ -225,6 +268,7 @@ data class RoundSave(
             return RoundSave(
                 phase = phase,
                 revealIndex = fields["reveal"]?.toIntOrNull() ?: 0,
+                names = Persist.decodeNames(fields["names"]),
                 usedWordIds = Persist.decodeIds(fields["used"]),
                 wordId = wordId,
                 categoryId = categoryId,

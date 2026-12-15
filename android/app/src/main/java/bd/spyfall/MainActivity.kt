@@ -2,6 +2,8 @@ package bd.spyfall
 
 import android.net.Uri
 import android.os.Bundle
+import android.view.Window
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -51,14 +53,17 @@ import kotlin.random.asKotlinRandom
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Keep the screen on while the phone goes around the table, so nobody loses a card
+        // to the screen timeout. Screenshots are blocked only on the private reveal screen.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            SpyfallTheme { Root() }
+            SpyfallTheme { Root(window) }
         }
     }
 }
 
 @Composable
-private fun Root() {
+private fun Root(window: Window) {
     val context = LocalContext.current
     var bank by remember { mutableStateOf<WordBank?>(null) }
     var loadError by remember { mutableStateOf<String?>(null) }
@@ -75,12 +80,12 @@ private fun Root() {
     if (loaded == null) {
         LoadingScreen(loadError ?: "Loading words…")
     } else {
-        Game(loaded)
+        Game(loaded, window)
     }
 }
 
 @Composable
-private fun Game(base: WordBank) {
+private fun Game(base: WordBank, window: Window) {
     val context = LocalContext.current
     val store = remember { Store(context) }
     val scope = rememberCoroutineScope()
@@ -111,8 +116,18 @@ private fun Game(base: WordBank) {
     LaunchedEffect(phase, round, revealIndex, usedWordIds) {
         val current = round
         if (current != null && phase != Phase.SETUP) {
-            store.saveRound(RoundSave.from(current, phase, revealIndex, usedWordIds).encode())
+            store.saveRound(RoundSave.from(current, phase, revealIndex, usedWordIds, names).encode())
         }
+    }
+
+    // Block screenshots only while a private card is on screen.
+    DisposableEffect(window, phase) {
+        if (phase == Phase.REVEAL) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+        onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 
     // Hide the private card when the app leaves the foreground.
@@ -153,6 +168,8 @@ private fun Game(base: WordBank) {
 
     fun resumeRound() {
         val saved: RestoredGame = resumable ?: return
+        // The saved round carries its own player list, so its seats always line up.
+        names = saved.names
         round = saved.round
         phase = saved.phase
         revealIndex = saved.revealIndex
